@@ -1,0 +1,93 @@
+<view wx:if="{{mode === 'list'}}" class="page">
+  <view class="head">
+    <text class="head__title">主题合集</text>
+    <text class="head__desc">按历史脉络把卡片串起来读。每个主题按时间排序，不做热点排序。</text>
+  </view>
+
+  <view
+    wx:for="{{topics}}"
+    wx:key="id"
+    class="topic"
+    hover-class="is-pressed"
+    data-id="{{item.id}}"
+    bindtap="onOpenTopic"
+  >
+    <view class="topic__top">
+      <text class="topic__title">{{item.title}}</text>
+      <text class="topic__count">{{item.count}} 张</text>
+    </view>
+    <text class="topic__sub">{{item.subtitle}}</text>
+    <text class="topic__desc">{{item.description}}</text>
+
+    <view class="topic__preview">
+      <view wx:for="{{item.preview}}" wx:for-item="card" wx:key="id" class="topic__chip">
+        <text class="topic__chip-text">{{card.title}}</text>
+      </view>
+      <view wx:if="{{item.extraCount}}" class="topic__chip topic__chip--more">
+        <text class="topic__chip-text">+{{item.extraCount}}</text>
+      </view>
+    </view>
+
+    <view class="topic__foot">
+      <text class="topic__range">{{item.range}}</text>
+      <text class="topic__arrow">›</text>
+    </view>
+  </view>
+
+  <view class="note">
+    <text class="note__text">免费可预览每个主题的前 3 张卡片；完整主题与脉络梳理属会员权益。所有卡片均标注来源，AI 不生成史实。</text>
+  </view>
+</view>
+
+<view wx:else class="page">
+  <view class="dhead">
+    <text class="dhead__eyebrow">主题合集</text>
+    <text class="dhead__title">{{topic.title}}</text>
+    <text class="dhead__sub">{{topic.subtitle}}</text>
+    <text class="dhead__desc">{{topic.description}}</text>
+    <text class="dhead__count">{{cards.length}} 张卡片 · 按日期排列</text>
+  </view>
+
+  <view class="timeline">
+    <view
+      wx:for="{{cards}}"
+      wx:key="id"
+      class="tl {{item.locked ? 'tl--locked' : ''}}"
+      hover-class="is-pressed"
+      data-id="{{item.id}}"
+      data-locked="{{item.locked}}"
+      bindtap="onOpenCard"
+    >
+      <view class="tl__rail">
+        <view class="tl__dot"></view>
+      </view>
+      <view class="tl__body">
+        <text class="tl__date">{{item.date}}</text>
+        <text class="tl__title">{{item.title}}</text>
+        <text class="tl__summary">{{item.summary}}</text>
+        <text wx:if="{{item.locked}}" class="tl__lock">会员可读 ›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="note">
+    <text class="note__text">卡片内容来自公开党史文献与党报党媒，每张都标注来源并经过人工复核；AI 只用于辅助理解，不生成史实。</text>
+  </view>
+</view>
+
+<zx-modal
+  show="{{lockShow}}"
+  title="{{lockTitle}}"
+  desc="免费可预览每个主题前 3 张卡片；开通会员后可读完整主题，并按脉络梳理。"
+  mask-closable="{{true}}"
+  bindclose="onCloseLock"
+>
+  <view slot="footer" class="modal-footer">
+    <view class="modal-footer__btn">
+      <zx-button text="先不看" size="sm" type="ghost" bind:tap="onCloseLock"></zx-button>
+    </view>
+    <view class="modal-footer__btn">
+      <zx-button text="了解会员" size="sm" bind:tap="onGoMembership"></zx-button>
+    </view>
+  </view>
+</zx-modal>

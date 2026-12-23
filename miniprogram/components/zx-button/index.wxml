@@ -1,0 +1,15 @@
+<button
+  class="zx-btn zx-btn--{{type}} zx-btn--{{size}} {{block ? 'zx-btn--block' : ''}} {{disabled || loading ? 'is-disabled' : ''}}"
+  open-type="{{openType}}"
+  hover-class="zx-btn--hover"
+  hover-stay-time="60"
+  disabled="{{disabled || loading}}"
+  bindtap="onTap"
+  bindgetphonenumber="onGetPhone"
+  bindchooseavatar="onChooseAvatar"
+  bindcontact="onContact"
+>
+  <view wx:if="{{loading}}" class="zx-btn__spinner"></view>
+  <text wx:if="{{text}}" class="zx-btn__label">{{text}}</text>
+  <slot wx:else></slot>
+</button>

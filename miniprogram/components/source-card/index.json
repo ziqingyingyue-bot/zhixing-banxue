@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "zx-tag": "/components/zx-tag/index"
+  }
+}

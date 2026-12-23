@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "错题本",
+  "navigationBarBackgroundColor": "#FAF7F2",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#FAF7F2",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

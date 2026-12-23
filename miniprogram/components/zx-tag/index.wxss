@@ -1,0 +1,43 @@
+.zx-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  height: 44rpx;
+  padding: 0 16rpx;
+  border-radius: var(--zx-r-sm);
+  font-size: var(--zx-fs-micro);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.zx-tag.is-sm {
+  height: 36rpx;
+  padding: 0 12rpx;
+  font-size: 11px;
+}
+
+.zx-tag--red {
+  background: var(--zx-primary-soft);
+  color: var(--zx-primary);
+}
+
+.zx-tag--ink {
+  background: var(--zx-ink-100);
+  color: var(--zx-ink-600);
+}
+
+.zx-tag--gold {
+  background: var(--zx-gold-soft);
+  color: var(--zx-gold);
+}
+
+.zx-tag--green {
+  background: var(--zx-success-soft);
+  color: var(--zx-success);
+}
+
+.zx-tag--outline {
+  background: transparent;
+  color: var(--zx-ink-500);
+  border: 1rpx solid var(--zx-ink-200);
+}

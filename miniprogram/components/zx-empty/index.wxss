@@ -1,0 +1,42 @@
+.zx-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 96rpx 48rpx;
+  text-align: center;
+}
+
+.zx-empty__seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 16rpx;
+  border: 2rpx solid rgba(181, 57, 45, 0.5);
+  color: var(--zx-primary);
+  background: var(--zx-primary-soft);
+  font-family: var(--zx-font-serif);
+  font-size: 20px;
+  line-height: 1;
+  margin-bottom: 32rpx;
+}
+
+.zx-empty__title {
+  font-size: var(--zx-fs-body-lg);
+  color: var(--zx-ink-900);
+  margin-bottom: 12rpx;
+}
+
+.zx-empty__desc {
+  max-width: 480rpx;
+  font-size: var(--zx-fs-caption);
+  line-height: 1.6;
+  color: var(--zx-ink-500);
+  margin-bottom: 40rpx;
+}
+
+.zx-empty__action:empty {
+  display: none;
+}

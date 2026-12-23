@@ -1,0 +1,17 @@
+<view class="kp">
+  <text class="kp__title">知识溯源</text>
+
+  <view class="kp__tags" wx:if="{{knowledge.length}}">
+    <view class="kp__tag" wx:for="{{knowledge}}" wx:key="*this">
+      <zx-tag text="{{item}}" tone="outline" size="md"></zx-tag>
+    </view>
+  </view>
+
+  <view class="kp__pre" wx:if="{{prerequisites.length}}">
+    <text class="kp__pre-head">前置知识：如果这里卡住，先补这一步</text>
+    <view class="kp__row" wx:for="{{prerequisites}}" wx:key="name">
+      <text class="kp__name">{{item.name}}</text>
+      <text class="kp__why">{{item.why}}</text>
+    </view>
+  </view>
+</view>

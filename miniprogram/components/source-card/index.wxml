@@ -1,0 +1,16 @@
+<view wx:if="{{source}}" class="src {{compact ? 'src--compact' : ''}}">
+  <view class="src__head">
+    <text class="src__label">内容来源</text>
+    <zx-tag text="可核验" tone="gold" size="sm"></zx-tag>
+  </view>
+
+  <text class="src__title">{{source.title}}</text>
+  <text wx:if="{{meta}}" class="src__meta">{{meta}}</text>
+  <text wx:if="{{source.note}}" class="src__note">{{source.note}}</text>
+
+  <view class="src__foot">
+    <text wx:if="{{source.verifiedBy}}" class="src__verify">核验：{{source.verifiedBy}}</text>
+    <text wx:if="{{source.verifiedAt}}" class="src__date">{{source.verifiedAt}}</text>
+    <text wx:if="{{source.url}}" class="src__url" user-select="{{true}}">{{source.url}}</text>
+  </view>
+</view>

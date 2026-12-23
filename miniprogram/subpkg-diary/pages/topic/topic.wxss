@@ -1,0 +1,266 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx 32rpx 64rpx;
+  box-sizing: border-box;
+  background: var(--zx-paper);
+}
+
+.head {
+  padding: 8rpx 4rpx 20rpx;
+}
+
+.head__title {
+  display: block;
+  font-family: var(--zx-font-serif);
+  font-size: 24px;
+  color: var(--zx-ink-900);
+}
+
+.head__desc {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--zx-ink-500);
+}
+
+.topic {
+  margin-top: 20rpx;
+  padding: 30rpx 30rpx 22rpx;
+  border: 1rpx solid var(--zx-line);
+  border-radius: var(--zx-r-lg);
+  background: var(--zx-card);
+}
+
+.topic__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.topic__title {
+  font-family: var(--zx-font-serif);
+  font-size: 19px;
+  color: var(--zx-ink-900);
+}
+
+.topic__count {
+  font-size: 11px;
+  color: var(--zx-ink-500);
+}
+
+.topic__sub {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 12px;
+  color: var(--zx-gold);
+}
+
+.topic__desc {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--zx-ink-600);
+}
+
+.topic__preview {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 18rpx;
+}
+
+.topic__chip {
+  margin-right: 12rpx;
+  margin-top: 10rpx;
+  padding: 8rpx 16rpx;
+  border-radius: var(--zx-r-pill);
+  background: var(--zx-paper-deep);
+}
+
+.topic__chip-text {
+  font-size: 11px;
+  color: var(--zx-ink-600);
+}
+
+.topic__chip--more {
+  background: var(--zx-primary-soft);
+}
+
+.topic__chip--more .topic__chip-text {
+  color: var(--zx-primary);
+}
+
+.topic__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--zx-line);
+}
+
+.topic__range {
+  font-size: 10px;
+  color: var(--zx-ink-500);
+}
+
+.topic__arrow {
+  font-size: 16px;
+  color: var(--zx-ink-500);
+}
+
+.dhead {
+  padding: 12rpx 4rpx 24rpx;
+}
+
+.dhead__eyebrow {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  background: var(--zx-primary-soft);
+  font-size: 10px;
+  letter-spacing: 1rpx;
+  color: var(--zx-primary);
+}
+
+.dhead__title {
+  display: block;
+  margin-top: 18rpx;
+  font-family: var(--zx-font-serif);
+  font-size: 26px;
+  color: var(--zx-ink-900);
+}
+
+.dhead__sub {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 12px;
+  color: var(--zx-gold);
+}
+
+.dhead__desc {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--zx-ink-600);
+}
+
+.dhead__count {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 11px;
+  color: var(--zx-ink-500);
+}
+
+.timeline {
+  padding-left: 4rpx;
+}
+
+.tl {
+  display: flex;
+}
+
+.tl__rail {
+  position: relative;
+  width: 40rpx;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.tl__rail::after {
+  content: '';
+  position: absolute;
+  top: 30rpx;
+  bottom: -8rpx;
+  left: 50%;
+  width: 1rpx;
+  background: var(--zx-line);
+}
+
+.tl:last-child .tl__rail::after {
+  display: none;
+}
+
+.tl__dot {
+  width: 12rpx;
+  height: 12rpx;
+  margin-top: 14rpx;
+  border-radius: 50%;
+  background: var(--zx-primary);
+}
+
+.tl--locked .tl__dot {
+  background: var(--zx-ink-500);
+  opacity: 0.45;
+}
+
+.tl__body {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 20rpx;
+  padding: 20rpx 24rpx;
+  border: 1rpx solid var(--zx-line);
+  border-radius: var(--zx-r-md);
+  background: var(--zx-card);
+}
+
+.tl--locked .tl__body {
+  background: var(--zx-paper-deep);
+}
+
+.tl__date {
+  font-size: 10px;
+  color: var(--zx-ink-500);
+}
+
+.tl__title {
+  display: block;
+  margin-top: 6rpx;
+  font-family: var(--zx-font-serif);
+  font-size: 16px;
+  color: var(--zx-ink-900);
+}
+
+.tl__summary {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--zx-ink-600);
+}
+
+.tl__lock {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 11px;
+  color: var(--zx-primary);
+}
+
+.note {
+  margin-top: 24rpx;
+  padding: 22rpx 24rpx;
+  border-radius: var(--zx-r-md);
+  background: var(--zx-paper-deep);
+}
+
+.note__text {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--zx-ink-500);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modal-footer__btn {
+  margin-left: 16rpx;
+}
+
+.is-pressed {
+  opacity: 0.7;
+}

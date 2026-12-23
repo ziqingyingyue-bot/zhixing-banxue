@@ -1,0 +1,101 @@
+<view class="page">
+  <view wx:if="{{offline}}" class="offline">
+    <text class="offline__text">网络不可用，正在显示本地缓存内容</text>
+  </view>
+
+  <view class="head">
+    <view class="head__top">
+      <view class="head__titles">
+        <text class="head__title">红色知识日记</text>
+        <text class="head__date">{{dateText}} · {{weekday}}</text>
+      </view>
+      <view wx:if="{{streak > 0}}" class="streak">
+        <text class="streak__num">{{streak}}</text>
+        <text class="streak__unit">天连续</text>
+      </view>
+    </view>
+    <text class="head__lead">每天一张，按日期回看。不追热点，也不做信息流。</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="skeleton-card">
+    <zx-skeleton rows="6"></zx-skeleton>
+  </view>
+
+  <zx-empty
+    wx:elif="{{error}}"
+    title="今日卡片没能取到"
+    desc="内容库暂不可用，已缓存的卡片不受影响。"
+    seal-text="缺"
+  >
+    <zx-button text="重新加载" size="sm" bind:tap="onRetry"></zx-button>
+  </zx-empty>
+
+  <block wx:else>
+    <view class="hero" hover-class="is-pressed" bindtap="onOpenDetail">
+      <view class="hero__rule"></view>
+
+      <view class="hero__top">
+        <zx-tag text="{{card.period}}" tone="red" size="sm"></zx-tag>
+        <text class="hero__today">今日卡片</text>
+      </view>
+
+      <text class="hero__title">{{card.title}}</text>
+      <text class="hero__summary">{{card.summary}}</text>
+
+      <view class="hero__tags">
+        <view wx:for="{{card.tags}}" wx:key="*this" class="hero__tag">
+          <zx-tag text="{{item}}" tone="outline" size="sm"></zx-tag>
+        </view>
+      </view>
+
+      <view class="hero__src">
+        <text class="hero__src-label">来源</text>
+        <text class="hero__src-text">{{card.sourceLine}}</text>
+      </view>
+
+      <view class="hero__stamp {{stamp ? 'hero__stamp--on' : ''}}">
+        <text class="hero__stamp-text">已读</text>
+      </view>
+
+      <text class="hero__more">阅读全文与出处 ›</text>
+    </view>
+
+    <view class="actions">
+      <view class="actions__checkin">
+        <zx-button
+          text="{{checked ? '今日已打卡' : '打卡'}}"
+          type="{{checked ? 'secondary' : 'primary'}}"
+          block="{{true}}"
+          bind:tap="onCheckin"
+        ></zx-button>
+      </view>
+      <view class="actions__fav" hover-class="is-pressed" bindtap="onToggleFavorite">
+        <text class="actions__fav-icon {{favorite ? 'is-on' : ''}}">{{favorite ? '★' : '☆'}}</text>
+        <text class="actions__fav-text">{{favorite ? '已收藏' : '收藏'}}</text>
+      </view>
+    </view>
+    <text class="actions__hint">累计打卡 {{total}} 天 · 中断不清零</text>
+
+    <view class="entries">
+      <view class="entry" hover-class="is-pressed" bindtap="onCalendar">
+        <text class="entry__name">日历回看</text>
+        <text class="entry__desc">按日期查每天的一张卡</text>
+        <text class="entry__arrow">›</text>
+      </view>
+      <view class="entry" hover-class="is-pressed" bindtap="onTopics">
+        <text class="entry__name">主题合集</text>
+        <text class="entry__desc">按历史脉络把卡片串起来</text>
+        <text class="entry__arrow">›</text>
+      </view>
+      <view class="entry" hover-class="is-pressed" bindtap="onMine">
+        <text class="entry__name">我的红色日记</text>
+        <text class="entry__desc">收藏、心得与打卡记录</text>
+        <text class="entry__arrow">›</text>
+      </view>
+    </view>
+
+    <view class="free-note">
+      <text class="free-note__text">免费可回看最近 7 天（含今天）。更早的卡片、深度解读与模板漫画属会员权益。</text>
+    </view>
+  </block>
+</view>

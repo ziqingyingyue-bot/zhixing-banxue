@@ -1,0 +1,33 @@
+<view class="msg {{message.role === 'user' ? 'msg--user' : 'msg--ai'}}">
+  <view wx:if="{{message.role === 'ai'}}" class="msg__avatar">知</view>
+
+  <view class="msg__main">
+    <view wx:if="{{message.role === 'ai'}}" class="msg__head">
+      <text class="msg__name">知行</text>
+      <ai-badge wx:if="{{message.status !== 'error'}}"></ai-badge>
+    </view>
+
+    <view class="msg__bubble">
+      <!-- 用户发送的图片：历史回看时能看到当时问的是哪张图 -->
+      <image wx:if="{{message.role === 'user' && message.imagePath}}" class="msg__photo" src="{{message.imagePath}}" mode="widthFix" />
+
+      <view wx:if="{{message.phase && message.status === 'streaming'}}" class="msg__phase">
+        <text>{{message.phase}}</text>
+      </view>
+
+      <view wx:if="{{message.content}}" class="msg__rich">
+        <text class="msg__text" user-select="{{true}}">{{message.content}}</text>
+        <view wx:if="{{message.status === 'streaming'}}" class="msg__cursor"></view>
+      </view>
+
+      <view wx:if="{{message.status === 'error'}}" class="msg__error">
+        <text class="msg__error-text">{{message.error || '回答中断了'}}</text>
+        <view class="msg__retry" hover-class="is-pressed" bindtap="onRetry">重新回答</view>
+      </view>
+
+      <view wx:if="{{message.aborted}}" class="msg__aborted">
+        <text>已停止生成</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+<view class="zx-empty">
+  <view class="zx-empty__seal">{{sealText}}</view>
+  <view wx:if="{{title}}" class="zx-empty__title">{{title}}</view>
+  <view wx:if="{{desc}}" class="zx-empty__desc">{{desc}}</view>
+  <view class="zx-empty__action">
+    <slot></slot>
+  </view>
+</view>

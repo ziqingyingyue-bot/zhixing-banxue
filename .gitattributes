@@ -1,0 +1,22 @@
+# 统一按 LF 入库（仓库现存文件均为 LF），避免 Windows 上 autocrlf 造成整库抖动
+* text=auto eol=lf
+
+# 二进制：不做换行与 diff 文本处理
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.webp binary
+*.pdf  binary
+*.zip  binary
+*.xlsx binary
+*.docx binary
+
+# 文档与锁文件在 diff 里按文本展示
+*.md   text eol=lf
+*.json text eol=lf
+*.sql  text eol=lf
+*.js   text eol=lf
+*.wxml text eol=lf
+*.wxss text eol=lf

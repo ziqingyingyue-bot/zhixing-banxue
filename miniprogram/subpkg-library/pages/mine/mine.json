@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "我的书库",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#FAF7F2",
+  "backgroundTextStyle": "dark"
+}

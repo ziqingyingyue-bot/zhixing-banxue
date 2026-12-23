@@ -1,0 +1,94 @@
+<view class="zx-page">
+  <view class="head">
+    <view class="head__row">
+      <view class="head__main">
+        <text class="head__title">错题本</text>
+        <text class="head__desc">只收文字题目。解析用于引导，答案不会自动填入。</text>
+      </view>
+      <view class="head__add" hover-class="is-pressed" bindtap="onAdd">录入</view>
+    </view>
+  </view>
+
+  <view class="stats">
+    <view class="stats__cell">
+      <text class="stats__num">{{stats.total}}</text>
+      <text class="stats__label">道错题</text>
+    </view>
+    <view class="stats__cell">
+      <text class="stats__num">{{stats.todo}}</text>
+      <text class="stats__label">待复习</text>
+    </view>
+    <view class="stats__cell">
+      <text class="stats__num stats__num--success">{{stats.mastered}}</text>
+      <text class="stats__label">已掌握</text>
+    </view>
+  </view>
+
+  <view class="advice">
+    <view class="advice__body">
+      <text class="advice__title">{{stats.due > 0 ? '有 ' + stats.due + ' 道题今天到期' : '今天没有到期任务'}}</text>
+      <text class="advice__desc">{{stats.due > 0 ? '先复习到期题，再做 3 道同类题，比刷新题更划算。' : '可以主动做一组推题，巩固低掌握度的知识点。'}}</text>
+    </view>
+    <zx-button text="开始推题" type="primary" size="sm" bind:tap="onPractice"></zx-button>
+  </view>
+
+  <view class="filters">
+    <view
+      wx:for="{{filters}}"
+      wx:key="key"
+      class="chip {{filter === item.key ? 'chip--on' : ''}}"
+      data-filter="{{item.key}}"
+      bindtap="onFilter"
+    >{{item.label}}</view>
+    <view class="filters__spacer"></view>
+    <view class="filters__report" hover-class="is-pressed" bindtap="onReport">学情报告 ›</view>
+  </view>
+
+  <view wx:if="{{list.length === 0}}" class="empty">
+    <zx-empty
+      seal-text="错"
+      title="{{filter === 'all' ? '还没有错题' : '这一类暂时是空的'}}"
+      desc="{{filter === 'all' ? '把做错的题目文字粘贴进来，AI 会拆步骤讲思路，而不是只给答案。' : '切换筛选看看其他错题。'}}"
+    >
+      <zx-button wx:if="{{filter === 'all'}}" text="录入第一道" type="primary" size="md" bind:tap="onAdd"></zx-button>
+    </zx-empty>
+  </view>
+
+  <view wx:else class="list">
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="item"
+      hover-class="item--pressed"
+      data-id="{{item.id}}"
+      bindtap="onOpen"
+    >
+      <view class="item__top">
+        <zx-tag text="{{item.subjectLabel}}" tone="red" size="sm"></zx-tag>
+        <zx-tag
+          text="{{item.statusText}}"
+          tone="{{item.statusKey === 'mastered' ? 'green' : (item.statusKey === 'failed' ? 'gold' : 'ink')}}"
+          size="sm"
+        ></zx-tag>
+        <view class="item__spacer"></view>
+        <text class="item__date">{{item.dateText}}</text>
+      </view>
+
+      <view class="item__stem">{{item.stem}}</view>
+
+      <view class="item__meta">
+        <text class="item__reason">{{item.errorType}}</text>
+        <text wx:if="{{item.due}}" class="item__due">今日到期</text>
+        <view class="item__spacer"></view>
+        <view class="item__meter">
+          <view class="item__meter-fill" style="width: {{item.masteryText}}"></view>
+        </view>
+        <text class="item__mastery">{{item.masteryText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot">
+    <text>错题只保存在本机；绑定账号后可选择同步。录入只接受文字。</text>
+  </view>
+</view>

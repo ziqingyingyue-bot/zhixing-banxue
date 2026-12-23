@@ -1,0 +1,21 @@
+.zx-card {
+  position: relative;
+  background: var(--zx-card);
+  border: 1rpx solid var(--zx-ink-200);
+  border-radius: var(--zx-r-lg);
+  overflow: hidden;
+}
+
+.zx-card.is-padded {
+  padding: 32rpx;
+}
+
+.zx-card.is-soft {
+  background: var(--zx-paper-deep);
+  border-color: transparent;
+}
+
+.zx-card.is-outline {
+  background: transparent;
+  border-style: dashed;
+}

@@ -1,0 +1,226 @@
+<view class="zx-page book">
+  <view wx:if="{{loading}}" class="book__loading">
+    <zx-skeleton rows="{{6}}"></zx-skeleton>
+  </view>
+
+  <view wx:elif="{{notFound}}" class="book__missing">
+    <zx-empty seal-text="书" title="没有找到这本书" desc="可能已下线，回书库看看其他书目。"></zx-empty>
+  </view>
+
+  <block wx:else>
+    <view class="book__hero">
+      <view class="book__cover" style="background: {{book.accent}}">
+        <text class="book__cover-title">{{book.title}}</text>
+        <text class="book__cover-cat">{{book.category}}</text>
+      </view>
+      <view class="book__head-main">
+        <text class="book__title">{{book.title}}</text>
+        <text class="book__author">{{book.author}} 著</text>
+        <text class="book__pub">{{book.publisher}} · {{book.year}} 年版</text>
+        <view class="book__tags">
+          <zx-tag text="{{book.category}}" tone="red" size="sm"></zx-tag>
+          <zx-tag wx:for="{{book.tags}}" wx:key="*this" text="{{item}}" tone="outline" size="sm"></zx-tag>
+        </view>
+      </view>
+    </view>
+
+    <view class="book__shelf-row">
+      <view class="book__shelf-btn" bindtap="onShelf" hover-class="is-pressed">
+        <text>{{shelfText}}</text>
+        <text class="book__shelf-arrow">›</text>
+      </view>
+      <text class="book__shelf-hint">阅读状态与笔记保存在本机</text>
+    </view>
+
+    <view class="book__section">
+      <text class="book__section-title">这本书讲什么</text>
+      <text class="book__paragraph">{{book.intro}}</text>
+      <text wx:if="{{book.background}}" class="book__paragraph">{{book.background}}</text>
+      <text class="book__source-line">版本：{{book.year}} 年版 · 摘录核验：{{book.source.verifiedBy || '—'}}</text>
+    </view>
+
+    <view class="book__section">
+      <view class="book__section-head" bindtap="onToggleToc">
+        <text class="book__section-title">目录 · {{book.tocCount}} 节</text>
+        <text class="book__toggle">{{tocOpen ? '收起' : '展开'}}</text>
+      </view>
+      <view wx:if="{{tocOpen}}" class="book__toc">
+        <view wx:for="{{book.toc}}" wx:key="title" class="book__toc-item">
+          <text class="book__toc-index">{{item.index}}</text>
+          <text class="book__toc-title">{{item.title}}</text>
+        </view>
+      </view>
+      <text wx:else class="book__toc-hint">共 {{book.tocCount}} 节，展开查看章节结构与页码说明。不提供正文。</text>
+    </view>
+
+    <view class="book__section">
+      <text class="book__section-title">经典段落摘录 · {{book.excerptCount}} 条</text>
+      <text class="book__muted">每条 ≤300 字，均标明章节与核验信息；不提供全文。</text>
+
+      <view wx:for="{{book.excerpts}}" wx:key="id" class="book__excerpt">
+        <view class="book__excerpt-head">
+          <zx-tag text="{{item.chapterRef}}" tone="gold" size="sm"></zx-tag>
+          <text class="book__excerpt-no">摘录 {{index + 1}}</text>
+        </view>
+        <text class="book__excerpt-text">{{item.content}}</text>
+        <source-card source="{{item.source}}" compact="{{true}}"></source-card>
+      </view>
+    </view>
+
+    <view class="book__ai">
+      <view class="book__ai-head">
+        <text class="book__ai-title">AI 导读</text>
+        <ai-badge text="AI 辅助 · 仅依据本书资料"></ai-badge>
+      </view>
+      <text class="book__ai-desc">可以问这本书主要回答什么、目录怎么组织。资料不足时我会直接说「资料未提及」。</text>
+      <view class="book__chips">
+        <view
+          wx:for="{{starters}}"
+          wx:key="*this"
+          class="book__chip"
+          data-q="{{item}}"
+          bindtap="onStarterQuick"
+        >{{item}}</view>
+      </view>
+      <view class="book__ai-foot">
+        <text class="book__ai-usage">{{aiUsageText}}</text>
+        <zx-button text="开始提问" size="sm" bind:tap="openAi"></zx-button>
+      </view>
+      <view class="book__thread-row">
+        <view class="book__thread-main">
+          <text class="book__thread-title">脉络梳理</text>
+          <text class="book__thread-desc">按目录与摘录串起 3~5 个节点 · 会员权益</text>
+        </view>
+        <zx-button text="生成脉络" size="sm" type="secondary" bind:tap="onThread"></zx-button>
+      </view>
+    </view>
+
+    <view class="book__section">
+      <view class="book__section-head">
+        <text class="book__section-title">我的笔记</text>
+        <text class="book__toggle" bindtap="openNote">{{noteText ? '编辑' : '写一条'}}</text>
+      </view>
+      <text wx:if="{{noteText}}" class="book__note-text">{{noteText}}</text>
+      <text wx:else class="book__muted">还没有笔记。用自己的话写 1~2 句，比摘抄更有用。</text>
+      <text class="book__source-line">本地保存；绑定手机号后可云同步（未接入）。</text>
+    </view>
+
+    <view class="book__foot-note">红色书库不提供全文、下载与语音播报；AI 不生成史实，不补全缺失资料。</view>
+    <view class="book__footer-space"></view>
+  </block>
+
+  <view wx:if="{{book}}" class="book__footer">
+    <view class="book__footer-btn">
+      <zx-button text="写笔记" type="secondary" block="{{true}}" bind:tap="openNote"></zx-button>
+    </view>
+    <view class="book__footer-btn">
+      <zx-button text="AI 导读" block="{{true}}" bind:tap="openAi"></zx-button>
+    </view>
+  </view>
+
+  <!-- AI 导读 sheet -->
+  <view wx:if="{{aiShow}}" class="sheet-mask" bindtap="closeAi">
+    <view class="sheet sheet--ai" catchtap="noop">
+      <view class="sheet__head">
+        <text class="sheet__title">导读 · {{book.title}}</text>
+        <text class="sheet__close" bindtap="closeAi">关闭</text>
+      </view>
+      <scroll-view scroll-y class="sheet__body" scroll-top="{{aiScrollTop}}">
+        <view wx:if="{{!aiMessages.length}}" class="sheet__welcome">
+          <text class="sheet__welcome-title">可以这样问</text>
+          <view class="sheet__starters">
+            <view
+              wx:for="{{starters}}"
+              wx:key="*this"
+              class="sheet__starter"
+              data-q="{{item}}"
+              bindtap="onStarter"
+            >{{item}}</view>
+          </view>
+          <text class="sheet__hint">只依据元数据、目录与摘录回答；不提供全文、页码与朗读。</text>
+        </view>
+
+        <ai-message
+          wx:for="{{aiMessages}}"
+          wx:key="id"
+          message="{{item}}"
+          bind:retry="onAiRetry"
+        ></ai-message>
+      </scroll-view>
+
+      <view class="sheet__composer">
+        <textarea
+          class="sheet__input"
+          value="{{aiDraft}}"
+          placeholder="问这本书的一个问题"
+          maxlength="500"
+          auto-height="{{true}}"
+          cursor-spacing="20"
+          bindinput="onAiInput"
+        ></textarea>
+        <zx-button
+          wx:if="{{!aiSending}}"
+          text="提问"
+          size="sm"
+          disabled="{{!aiDraft}}"
+          bind:tap="sendAi"
+        ></zx-button>
+        <zx-button wx:else text="停止" size="sm" type="secondary" bind:tap="stopAi"></zx-button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 脉络梳理 sheet -->
+  <view wx:if="{{threadShow}}" class="sheet-mask" bindtap="closeThread">
+    <view class="sheet sheet--thread" catchtap="noop">
+      <view class="sheet__head">
+        <text class="sheet__title">脉络梳理 · 会员</text>
+        <text class="sheet__close" bindtap="closeThread">关闭</text>
+      </view>
+      <scroll-view scroll-y class="sheet__body">
+        <text wx:if="{{threadText}}" class="sheet__thread-text">{{threadText}}</text>
+        <view wx:elif="{{threadSending}}" class="sheet__loading">
+          <zx-skeleton rows="{{4}}"></zx-skeleton>
+        </view>
+        <view wx:if="{{threadError}}" class="sheet__error">
+          <text class="sheet__error-text">{{threadError}}</text>
+          <zx-button text="重试" size="sm" type="secondary" bind:tap="onThread"></zx-button>
+        </view>
+      </scroll-view>
+      <view class="sheet__foot">
+        <text class="sheet__hint">每日 {{threadLimit}} 次 · 只梳理目录与摘录，不补充资料外内容</text>
+        <zx-button wx:if="{{threadSending}}" text="停止" size="sm" type="secondary" bind:tap="stopThread"></zx-button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 笔记 sheet -->
+  <view wx:if="{{noteShow}}" class="sheet-mask" bindtap="closeNote">
+    <view class="sheet sheet--note" catchtap="noop">
+      <view class="sheet__head">
+        <text class="sheet__title">写笔记</text>
+        <text class="sheet__close" bindtap="closeNote">关闭</text>
+      </view>
+      <view class="sheet__body sheet__body--note">
+        <textarea
+          class="sheet__textarea"
+          value="{{noteDraft}}"
+          placeholder="用自己的话写 1~2 句"
+          maxlength="300"
+          bindinput="onNoteInput"
+        ></textarea>
+        <text class="sheet__count">{{noteCount}} / 300</text>
+      </view>
+      <view class="sheet__foot sheet__foot--actions">
+        <zx-button
+          wx:if="{{noteText}}"
+          text="删除"
+          size="sm"
+          type="ghost"
+          bind:tap="deleteNote"
+        ></zx-button>
+        <zx-button text="保存笔记" size="sm" block="{{true}}" bind:tap="saveNote"></zx-button>
+      </view>
+    </view>
+  </view>
+</view>

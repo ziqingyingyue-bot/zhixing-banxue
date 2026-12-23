@@ -1,0 +1,13 @@
+<view wx:if="{{show}}" class="zx-modal" catchtouchmove="noop">
+  <view class="zx-modal__mask" bindtap="onMaskTap"></view>
+  <view class="zx-modal__panel" catchtap="noop">
+    <view wx:if="{{title}}" class="zx-modal__title">{{title}}</view>
+    <view wx:if="{{desc}}" class="zx-modal__desc">{{desc}}</view>
+    <view class="zx-modal__body">
+      <slot></slot>
+    </view>
+    <view class="zx-modal__footer">
+      <slot name="footer"></slot>
+    </view>
+  </view>
+</view>

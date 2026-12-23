@@ -1,0 +1,31 @@
+{
+  "name": "zhixing-banxue-server",
+  "version": "0.9.7",
+  "private": true,
+  "type": "commonjs",
+  "description": "行知伴学 BFF：静默登录、手机号绑定、权益额度、微信支付与退款、AI 流式代理",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "migrate": "node scripts/migrate.js",
+    "migrate:status": "node scripts/migrate.js --status",
+    "check:migrations": "node scripts/check-migrations.js",
+    "check:db": "node scripts/check-db.js",
+    "db": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/db.ps1",
+    "db:dump": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/db.ps1 dump",
+    "sync:red": "node scripts/sync-red-content.js",
+    "sync:books": "node scripts/sync-books.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  },
+  "devDependencies": {
+    "node-sql-parser": "^5.4.0"
+  }
+}

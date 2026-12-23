@@ -1,0 +1,115 @@
+<view class="zx-page page">
+  <view wx:if="{{loading}}" class="skeleton-wrap">
+    <zx-skeleton rows="5" avatar="{{false}}"></zx-skeleton>
+  </view>
+
+  <view wx:elif="{{!detail}}" class="empty">
+    <zx-empty seal-text="空" title="这道错题不在了" desc="可能已被删除，或本机缓存被清理。">
+      <zx-button text="回错题本" type="secondary" size="md" bind:tap="onBack"></zx-button>
+    </zx-empty>
+  </view>
+
+  <block wx:else>
+    <view class="head">
+      <view class="head__tags">
+        <zx-tag text="{{detail.subjectLabel}}" tone="red" size="sm"></zx-tag>
+        <zx-tag text="{{detail.statusText}}" tone="ink" size="sm"></zx-tag>
+        <view class="head__spacer"></view>
+        <text class="head__date">{{detail.dateText}}</text>
+      </view>
+      <text class="head__stem">{{detail.stem}}</text>
+    </view>
+
+    <view class="card">
+      <text class="card__title">当时的作答</text>
+      <view wx:if="{{detail.userAnswer}}" class="answer">
+        <text class="answer__label">我写的</text>
+        <text class="answer__text">{{detail.userAnswer}}</text>
+      </view>
+      <view class="answer">
+        <text class="answer__label">错因自评</text>
+        <text class="answer__text">{{detail.errorType}}{{detail.errorNote ? ' · ' + detail.errorNote : ''}}</text>
+      </view>
+      <text class="card__note">答案只在面板里展示，不会自动填入任何页面。</text>
+    </view>
+
+    <view class="card">
+      <view class="card__head">
+        <text class="card__title">分步解析</text>
+        <ai-badge
+          wx:if="{{detail.analysis}}"
+          text="{{degraded ? '非 AI 兜底' : 'AI 生成 · 仅辅助理解'}}"
+          tone="{{degraded ? 'warning' : 'assist'}}"
+        ></ai-badge>
+        <ai-badge wx:elif="{{analyzing}}" text="AI 生成中" tone="assist"></ai-badge>
+      </view>
+
+      <view wx:if="{{analyzing}}" class="generating">
+        <view class="generating__line"></view>
+        <view class="generating__line generating__line--short"></view>
+        <view class="generating__line"></view>
+        <text class="generating__text">正在拆步骤、找前置知识，通常几秒内完成…</text>
+      </view>
+
+      <view wx:elif="{{detail.analysis}}">
+        <view wx:if="{{degraded}}" class="degraded">
+          <view class="degraded__body">
+            <text class="degraded__title">AI 解析暂时不可用</text>
+            <text class="degraded__desc">下面是不依赖 AI 的三步自检，AI 恢复后可重新生成。</text>
+          </view>
+          <view class="degraded__retry" hover-class="is-pressed" bindtap="onRetry">重试</view>
+        </view>
+
+        <text class="summary">{{detail.analysis.summary}}</text>
+
+        <view class="steps">
+          <view class="step" wx:for="{{detail.analysis.steps}}" wx:key="title">
+            <view class="step__index">{{index + 1}}</view>
+            <view class="step__body">
+              <text class="step__title">{{item.title}}</text>
+              <text class="step__text">{{item.text}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="keyidea" wx:if="{{detail.analysis.keyIdea}}">
+          <text class="keyidea__label">关键一步</text>
+          <text class="keyidea__text">{{detail.analysis.keyIdea}}</text>
+        </view>
+      </view>
+
+      <view wx:elif="{{errorMsg}}" class="error">
+        <text class="error__text">{{errorMsg}}</text>
+        <zx-button text="重新生成" type="secondary" size="sm" bind:tap="onRetry"></zx-button>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{detail.analysis && detail.analysis.knowledge.length}}">
+      <kp-trace
+        knowledge="{{detail.analysis.knowledge}}"
+        prerequisites="{{detail.analysis.prerequisites}}"
+      ></kp-trace>
+    </view>
+
+    <view class="card">
+      <text class="card__title">现在掌握到什么程度？</text>
+      <view class="mastery">
+        <view
+          wx:for="{{masteryOptions}}"
+          wx:key="level"
+          class="mastery__opt {{masteryLevel === item.level ? 'mastery__opt--on' : ''}}"
+          data-level="{{item.level}}"
+          bindtap="onMastery"
+        >{{item.label}}</view>
+      </view>
+      <text class="card__note">按真实感受选。选「还没懂」会安排明天再复习一次。</text>
+    </view>
+
+    <view class="danger-link" hover-class="is-pressed" bindtap="onDelete">删除这道错题</view>
+
+    <view class="footer">
+      <view class="footer__ghost" hover-class="is-pressed" bindtap="onAddReview">加入微复习</view>
+      <view class="footer__primary" hover-class="is-pressed" bindtap="onPractice">去推题</view>
+    </view>
+  </block>
+</view>

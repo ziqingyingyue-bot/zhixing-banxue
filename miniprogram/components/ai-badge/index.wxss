@@ -1,0 +1,30 @@
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  height: 34rpx;
+  padding: 0 12rpx;
+  border-radius: 6rpx;
+  background: var(--zx-ink-100);
+  color: var(--zx-ink-500);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.2px;
+}
+
+.ai-badge__dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: var(--zx-ink-500);
+  flex-shrink: 0;
+}
+
+.ai-badge--warning {
+  background: var(--zx-warning-soft);
+  color: var(--zx-warning);
+}
+
+.ai-badge--warning .ai-badge__dot {
+  background: var(--zx-warning);
+}

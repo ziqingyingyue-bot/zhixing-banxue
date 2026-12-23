@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "ai-badge": "/components/ai-badge/index"
+  }
+}

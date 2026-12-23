@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "红色知识日记",
+  "navigationBarBackgroundColor": "#FAF7F2",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#FAF7F2",
+  "enablePullDownRefresh": true
+}

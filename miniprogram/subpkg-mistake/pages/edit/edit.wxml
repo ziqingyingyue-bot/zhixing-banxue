@@ -1,0 +1,93 @@
+<view class="zx-page page">
+  <view class="notice">
+    <text class="notice__seal">文字</text>
+    <text class="notice__text">只支持手动输入或粘贴文字；内容只保存在本机，暂未上云。</text>
+  </view>
+
+  <view class="field">
+    <view class="field__head">
+      <text class="field__label">题目内容</text>
+      <text class="field__count">{{stemLen}} / 2000</text>
+    </view>
+    <textarea
+      class="field__textarea field__textarea--tall"
+      value="{{form.stem}}"
+      maxlength="2000"
+      placeholder="粘贴或输入完整题干，例如：已知函数 f(x)=x²-4x+3，求它在 [0,3] 上的最值。"
+      placeholder-class="field__ph"
+      auto-height="{{true}}"
+      bindinput="onStemInput"
+    ></textarea>
+  </view>
+
+  <view class="field">
+    <view class="field__head">
+      <text class="field__label">我的答案或思路</text>
+      <text class="field__optional">选填</text>
+    </view>
+    <textarea
+      class="field__textarea"
+      value="{{form.userAnswer}}"
+      maxlength="500"
+      placeholder="写下来，AI 才能看出你卡在哪一步。"
+      placeholder-class="field__ph"
+      auto-height="{{true}}"
+      bindinput="onAnswerInput"
+    ></textarea>
+  </view>
+
+  <view class="field">
+    <text class="field__label">学科</text>
+    <view class="chips">
+      <view
+        wx:for="{{subjects}}"
+        wx:key="value"
+        class="chip {{form.subject === item.value ? 'chip--on' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="onSubject"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="field">
+    <text class="field__label">你觉得错在哪</text>
+    <view class="chips">
+      <view
+        wx:for="{{errorTypes}}"
+        wx:key="*this"
+        class="chip {{form.errorType === item ? 'chip--on' : ''}}"
+        data-value="{{item}}"
+        bindtap="onErrorType"
+      >{{item}}</view>
+    </view>
+    <text class="field__hint">选一个最接近的即可，解析会顺着这个方向展开。</text>
+  </view>
+
+  <view class="field">
+    <text class="field__label">补充说明</text>
+    <input
+      class="field__input"
+      value="{{form.errorNote}}"
+      maxlength="120"
+      placeholder="选填，例如：忘记了比较端点值"
+      placeholder-class="field__ph"
+      bindinput="onNoteInput"
+    />
+  </view>
+
+  <view class="tip">
+    <text class="tip__text">保存后会生成分步解析与知识溯源，答案只展示，不会自动填入任何页面。</text>
+  </view>
+
+  <view class="footer">
+    <view class="footer__draft">草稿自动暂存本机</view>
+    <zx-button
+      text="{{submitting ? '生成中…' : '保存并生成解析'}}"
+      type="primary"
+      size="lg"
+      block="{{true}}"
+      loading="{{submitting}}"
+      bind:tap="onSave"
+    ></zx-button>
+  </view>
+</view>

@@ -1,0 +1,126 @@
+<view class="zx-page shelf">
+  <view class="shelf__head">
+    <text class="shelf__title">我的书库</text>
+    <text class="shelf__desc">阅读状态与笔记保存在本机；绑定手机号后可云同步（未接入）。</text>
+  </view>
+
+  <view class="shelf__stats">
+    <view class="shelf__stat">
+      <text class="shelf__stat-num">{{stats.reading}}</text>
+      <text class="shelf__stat-label">在读</text>
+    </view>
+    <view class="shelf__stat">
+      <text class="shelf__stat-num">{{stats.done}}</text>
+      <text class="shelf__stat-label">读完</text>
+    </view>
+    <view class="shelf__stat">
+      <text class="shelf__stat-num">{{stats.wish}}</text>
+      <text class="shelf__stat-label">想读</text>
+    </view>
+    <view class="shelf__stat">
+      <text class="shelf__stat-num">{{stats.notes}}</text>
+      <text class="shelf__stat-label">笔记</text>
+    </view>
+  </view>
+
+  <view class="shelf__report" bindtap="onOpenReport" hover-class="is-pressed">
+    <view class="shelf__report-main">
+      <text class="shelf__report-title">书库报告</text>
+      <text class="shelf__report-desc">按书架与笔记生成统计摘要 · 会员权益</text>
+    </view>
+    <text class="shelf__report-lock">{{vip ? '查看 ›' : '会员 ›'}}</text>
+  </view>
+
+  <view class="shelf__tabs">
+    <view class="shelf__tab {{tab === 'shelf' ? 'is-active' : ''}}" data-tab="shelf" bindtap="onTab">书架</view>
+    <view class="shelf__tab {{tab === 'notes' ? 'is-active' : ''}}" data-tab="notes" bindtap="onTab">笔记</view>
+  </view>
+
+  <block wx:if="{{tab === 'shelf'}}">
+    <view class="shelf__filters">
+      <view class="shelf__filter {{filter === 'all' ? 'is-active' : ''}}" data-filter="all" bindtap="onFilter">全部</view>
+      <view class="shelf__filter {{filter === 'reading' ? 'is-active' : ''}}" data-filter="reading" bindtap="onFilter">在读</view>
+      <view class="shelf__filter {{filter === 'done' ? 'is-active' : ''}}" data-filter="done" bindtap="onFilter">读完</view>
+      <view class="shelf__filter {{filter === 'wish' ? 'is-active' : ''}}" data-filter="wish" bindtap="onFilter">想读</view>
+    </view>
+
+    <view wx:if="{{loading}}" class="shelf__loading">
+      <zx-skeleton rows="{{3}}"></zx-skeleton>
+    </view>
+
+    <view wx:elif="{{!shelf.length}}" class="shelf__empty">
+      <zx-empty seal-text="架" title="书架还是空的" desc="去书库挑一本，标记「想读」就会出现在这里。">
+        <zx-button text="去书库" type="secondary" size="sm" bind:tap="goLibrary"></zx-button>
+      </zx-empty>
+    </view>
+
+    <view wx:else class="shelf__list">
+      <view wx:for="{{shelf}}" wx:key="id" class="shelf__item" data-id="{{item.id}}" bindtap="onOpenBook" hover-class="is-pressed">
+        <view class="shelf__mini" style="background: {{item.accent}}">{{item.title}}</view>
+        <view class="shelf__item-main">
+          <text class="shelf__item-title">{{item.title}}</text>
+          <text class="shelf__item-meta">{{item.author}} · {{item.category}}</text>
+          <view class="shelf__item-foot">
+            <zx-tag text="{{item.statusText}}" tone="red" size="sm"></zx-tag>
+            <text class="shelf__item-date">{{item.dateText}}</text>
+          </view>
+        </view>
+        <view class="shelf__item-action" data-id="{{item.id}}" catchtap="onStatus">改状态</view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view wx:if="{{loading}}" class="shelf__loading">
+      <zx-skeleton rows="{{3}}"></zx-skeleton>
+    </view>
+
+    <view wx:elif="{{!notes.length}}" class="shelf__empty">
+      <zx-empty seal-text="记" title="还没有笔记" desc="在书籍详情写一条自己的话，会汇总到这里。"></zx-empty>
+    </view>
+
+    <view wx:else class="shelf__notes">
+      <view wx:for="{{notes}}" wx:key="bookId" class="shelf__note" data-id="{{item.bookId}}" bindtap="onOpenBook" hover-class="is-pressed">
+        <view class="shelf__note-head">
+          <text class="shelf__note-title">{{item.title}}</text>
+          <text class="shelf__note-date">{{item.dateText}}</text>
+        </view>
+        <text class="shelf__note-author">{{item.author}}</text>
+        <text class="shelf__note-text">{{item.excerpt}}</text>
+      </view>
+    </view>
+  </block>
+
+  <view class="shelf__foot-note">书库只保存元数据、目录、摘录与你的笔记，不保存全文。</view>
+
+  <!-- 书库报告 sheet -->
+  <view wx:if="{{reportShow}}" class="sheet-mask" bindtap="closeReport">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet__head">
+        <text class="sheet__title">书库报告</text>
+        <text class="sheet__close" bindtap="closeReport">关闭</text>
+      </view>
+      <view class="sheet__body">
+        <view class="shelf__report-grid">
+          <view class="shelf__report-cell">
+            <text class="shelf__report-num">{{report.books}}</text>
+            <text class="shelf__report-label">加入书架</text>
+          </view>
+          <view class="shelf__report-cell">
+            <text class="shelf__report-num">{{report.done}}</text>
+            <text class="shelf__report-label">已读完</text>
+          </view>
+          <view class="shelf__report-cell">
+            <text class="shelf__report-num">{{report.notes}}</text>
+            <text class="shelf__report-label">笔记</text>
+          </view>
+        </view>
+        <text class="shelf__report-copy">{{report.copy}}</text>
+        <view class="shelf__report-badge">
+          <ai-badge text="规则统计 · AI 辅助措辞"></ai-badge>
+        </view>
+        <text class="shelf__report-time">统计时间：{{report.dateText}}</text>
+      </view>
+    </view>
+  </view>
+</view>

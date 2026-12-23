@@ -1,0 +1,91 @@
+<view class="mem">
+  <view class="mem__hero">
+    <text class="mem__kicker">行知伴学 · 增值服务</text>
+    <text class="mem__title">会员与订单</text>
+    <text class="mem__sub">{{vipText}}</text>
+  </view>
+
+  <view wx:if="{{ios || iosBlocked}}" class="mem__ios">
+    <text class="mem__ios-title">iOS 端暂不提供购买</text>
+    <text class="mem__ios-text">受平台规则限制，iOS 小程序不展示价格与支付入口。免费功能不受影响；如需开通会员，请在安卓端操作。</text>
+  </view>
+
+  <block wx:else>
+    <view class="mem__section-title">选择套餐</view>
+    <view class="mem__products">
+      <view
+        wx:for="{{products}}"
+        wx:key="id"
+        class="prod {{selectedId === item.id ? 'is-selected' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onSelect"
+      >
+        <view class="prod__head">
+          <text class="prod__name">{{item.name}}</text>
+          <text wx:if="{{item.badge}}" class="prod__badge">{{item.badge}}</text>
+        </view>
+        <text class="prod__desc">{{item.desc}}</text>
+        <view class="prod__foot">
+          <text class="prod__price">¥{{item.priceText}}</text>
+          <text class="prod__kind">{{item.kindText}}</text>
+        </view>
+      </view>
+    </view>
+    <text class="mem__note">价格含税；到期不自动续费；未使用的权益 7 天内可申请退款。</text>
+
+    <view class="mem__section-title">未成年人购买</view>
+    <view class="minor">
+      <view class="minor__row" bindtap="onToggleMinor">
+        <view class="minor__check {{isMinor ? 'is-on' : ''}}"></view>
+        <text class="minor__label">我是未满 18 周岁的用户</text>
+      </view>
+      <block wx:if="{{isMinor}}">
+        <input class="minor__input" placeholder="监护人姓名" value="{{guardianName}}" bindinput="onGuardianName" />
+        <input class="minor__input" type="number" placeholder="监护人手机号" value="{{guardianPhone}}" bindinput="onGuardianPhone" />
+        <checkbox-group bindchange="onGuardianAgree">
+          <label class="minor__agree">
+            <checkbox value="yes" color="#B5392D" />
+            <text>监护人已阅读并同意《用户协议》《隐私政策》，同意本次购买</text>
+          </label>
+        </checkbox-group>
+      </block>
+    </view>
+  </block>
+
+  <view class="mem__section-title">我的订单</view>
+  <view wx:if="{{!orders.length}}" class="mem__empty">暂无订单</view>
+  <view wx:for="{{orders}}" wx:key="orderNo" class="order">
+    <view class="order__head">
+      <text class="order__name">{{item.productName}}</text>
+      <text class="order__status">{{item.statusText}}</text>
+    </view>
+    <view class="order__meta">
+      <text>¥{{item.amountText}}</text>
+      <text>{{item.createdAt}}</text>
+    </view>
+    <view class="order__ops">
+      <text class="order__no">{{item.orderNo}}</text>
+      <view class="order__actions">
+        <view wx:if="{{item.status === 'paying' || item.status === 'created'}}" class="link" data-no="{{item.orderNo}}" bindtap="onQuery">查单</view>
+        <view wx:if="{{item.refundable}}" class="link link--danger" data-no="{{item.orderNo}}" bindtap="onRefund">退款</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="mem__service" bindtap="onContact">退款与客服说明</view>
+
+  <view class="mem__bar" wx:if="{{!ios && !iosBlocked}}">
+    <view class="mem__bar-price">
+      <text class="mem__bar-label">合计</text>
+      <text class="mem__bar-amount">{{selectedProduct ? '¥' + selectedProduct.priceText : '未选择'}}</text>
+    </view>
+    <zx-button
+      text="{{paying ? '支付中…' : '立即支付'}}"
+      type="primary"
+      size="lg"
+      loading="{{paying}}"
+      disabled="{{!selectedId}}"
+      bind:tap="onPay"
+    ></zx-button>
+  </view>
+</view>

@@ -1,0 +1,234 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="skeleton">
+    <zx-skeleton rows="3"></zx-skeleton>
+    <view class="skeleton__gap"></view>
+    <zx-skeleton rows="6"></zx-skeleton>
+  </view>
+
+  <zx-empty
+    wx:elif="{{notFound}}"
+    title="没有找到这张卡片"
+    desc="它可能还未发布，或链接已失效。"
+    seal-text="缺"
+  >
+    <zx-button text="回到日记首页" size="sm" bind:tap="onRetryLoad"></zx-button>
+  </zx-empty>
+
+  <block wx:else>
+    <view class="head">
+      <view class="head__meta">
+        <zx-tag text="{{card.period}}" tone="red" size="sm"></zx-tag>
+        <text class="head__date">{{dateText}}</text>
+      </view>
+      <text class="head__title">{{card.title}}</text>
+      <view class="head__tags">
+        <view wx:for="{{card.tags}}" wx:key="index" class="head__tag">
+          <zx-tag text="{{item}}" tone="outline" size="sm"></zx-tag>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{locked}}" class="lock">
+      <view class="lock__seal">
+        <text class="lock__seal-text">限</text>
+      </view>
+      <text class="lock__title">这张卡片需要会员查看</text>
+      <text class="lock__desc">免费可回看最近 7 天（含今天）。这张卡片发布时间更早，开通会员后可读全文、看深度解读与模板配图。</text>
+      <zx-button text="了解会员" size="sm" bind:tap="goMembership"></zx-button>
+    </view>
+
+    <block wx:else>
+      <view class="body">
+        <text
+          wx:for="{{card.paragraphs}}"
+          wx:key="index"
+          class="para"
+        >{{item}}</text>
+      </view>
+
+      <view wx:if="{{card.comic}}" class="comic">
+        <view class="comic__frames">
+          <view
+            wx:for="{{card.comic.panels}}"
+            wx:key="index"
+            class="comic__frame {{!vip && index > 0 ? 'comic__frame--locked' : ''}}"
+          >
+            <text class="comic__no">{{index + 1}}</text>
+            <text class="comic__text">{{item}}</text>
+            <view wx:if="{{!vip && index > 0}}" class="comic__mask" bindtap="onComicLocked">
+              <text class="comic__mask-text">会员查看</text>
+            </view>
+          </view>
+        </view>
+        <view class="comic__meta">
+          <ai-badge text="AI 生成 · 固定模板" tone="assist"></ai-badge>
+          <text class="comic__review">已人工复核 · 模板 {{card.comic.templateId}}</text>
+        </view>
+        <text wx:if="{{!vip}}" class="comic__note" bindtap="onComicLocked">配图按固定模板生成，非历史照片；全部画面为会员权益 ›</text>
+      </view>
+
+      <source-card source="{{source}}"></source-card>
+
+      <view class="ai">
+        <view class="ai__head">
+          <text class="ai__title">向这张卡片提问</text>
+          <text class="ai__quota">今日 {{aiUsage.remaining}}/{{aiUsage.limit}} 次</text>
+        </view>
+        <text class="ai__hint">只依据本卡资料回答；资料里没写的，会直接说「资料未提及」。</text>
+        <view class="ai__actions">
+          <view class="ai__action">
+            <zx-button text="提问" size="sm" bind:tap="onOpenAi"></zx-button>
+          </view>
+          <view class="ai__action">
+            <zx-button text="深度解读" size="sm" type="secondary" bind:tap="onOpenDeep"></zx-button>
+          </view>
+        </view>
+      </view>
+
+      <view class="note">
+        <view class="note__head">
+          <text class="note__title">我的心得</text>
+          <text class="note__edit" bindtap="onOpenNote">{{note ? '编辑' : '写一条'}}</text>
+        </view>
+        <text wx:if="{{note}}" class="note__text">{{note}}</text>
+        <text wx:else class="note__empty">写 50 字，比只收藏更有用。心得默认保存在本机，绑定手机号后可同步。</text>
+        <text wx:if="{{noteSavedAt}}" class="note__time">更新于 {{noteSavedAt}}</text>
+
+        <view wx:if="{{noteEditor}}" class="note__editor">
+          <textarea
+            class="note__input"
+            maxlength="300"
+            value="{{noteDraft}}"
+            placeholder="这张卡让你想到什么？"
+            placeholder-class="note__ph"
+            bindinput="onNoteInput"
+          ></textarea>
+          <view class="note__bar">
+            <view class="note__action">
+              <zx-button text="取消" size="sm" type="ghost" bind:tap="onCloseNote"></zx-button>
+            </view>
+            <view class="note__action">
+              <zx-button text="保存" size="sm" bind:tap="onSaveNote"></zx-button>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{related.length}}" class="related">
+        <text class="related__title">同一主题</text>
+        <view
+          wx:for="{{related}}"
+          wx:key="id"
+          class="related__item"
+          hover-class="is-pressed"
+          data-id="{{item.id}}"
+          bindtap="onOpenRelated"
+        >
+          <text class="related__date">{{item.date}}</text>
+          <text class="related__name">{{item.title}}</text>
+          <text class="related__arrow">›</text>
+        </view>
+      </view>
+
+      <view class="footnote">
+        <text class="footnote__text">内容依据公开党史文献与党报党媒整理，来源见卡片上方；AI 生成内容仅辅助理解。</text>
+      </view>
+    </block>
+  </block>
+</view>
+
+<view wx:if="{{card && !locked}}" class="bar">
+  <view class="bar__item" hover-class="is-pressed" bindtap="onToggleFavorite">
+    <text class="bar__icon {{favorite ? 'is-on' : ''}}">{{favorite ? '★' : '☆'}}</text>
+    <text class="bar__label">{{favorite ? '已收藏' : '收藏'}}</text>
+  </view>
+  <view class="bar__item" hover-class="is-pressed" bindtap="onOpenNote">
+    <text class="bar__icon">✎</text>
+    <text class="bar__label">心得</text>
+  </view>
+  <view wx:if="{{today}}" class="bar__item" hover-class="is-pressed" bindtap="onCheckin">
+    <text class="bar__icon {{checked ? 'is-on' : ''}}">{{checked ? '✓' : '○'}}</text>
+    <text class="bar__label">{{checked ? '已打卡' : '打卡'}}</text>
+  </view>
+  <view class="bar__main">
+    <zx-button text="向卡片提问" block="{{true}}" bind:tap="onOpenAi"></zx-button>
+  </view>
+</view>
+
+<view wx:if="{{aiOpen}}" class="mask" catchtouchmove="onNoop" bindtap="onCloseAi">
+  <view class="sheet" catchtap="onNoop">
+    <view class="sheet__head">
+      <text class="sheet__title">{{aiMode === 'deep' ? '深度解读' : '卡片 AI 小问答'}}</text>
+      <text class="sheet__close" bindtap="onCloseAi">×</text>
+    </view>
+
+    <block wx:if="{{aiMode === 'qa'}}">
+      <scroll-view class="sheet__scroll" scroll-y scroll-top="{{aiScrollTop}}" enable-flex="{{true}}">
+        <view wx:if="{{!aiMessages.length}}" class="starter">
+          <text class="starter__lead">可以这样问：</text>
+          <view
+            wx:for="{{STARTER_QUESTIONS}}"
+            wx:key="index"
+            class="starter__chip"
+            hover-class="is-pressed"
+            data-q="{{item}}"
+            bindtap="onAskStarter"
+          >{{item}}</view>
+        </view>
+
+        <ai-message
+          wx:for="{{aiMessages}}"
+          wx:key="id"
+          message="{{item}}"
+          bindretry="onAiRetry"
+        ></ai-message>
+
+        <view wx:if="{{aiStreaming && aiPhase}}" class="sheet__phase">{{aiPhase}}…</view>
+      </scroll-view>
+
+      <view class="sheet__foot">
+        <textarea
+          class="sheet__input"
+          maxlength="200"
+          auto-height="{{true}}"
+          value="{{aiDraft}}"
+          placeholder="只问这张卡片里的内容"
+          placeholder-class="sheet__ph"
+          confirm-type="send"
+          bindinput="onAiInput"
+          bindconfirm="onAiSend"
+        ></textarea>
+        <zx-button
+          wx:if="{{!aiStreaming}}"
+          text="发送"
+          size="sm"
+          bind:tap="onAiSend"
+        ></zx-button>
+        <zx-button
+          wx:else
+          text="停止"
+          size="sm"
+          type="secondary"
+          bind:tap="onStopAi"
+        ></zx-button>
+      </view>
+      <view class="sheet__badge">
+        <ai-badge text="AI 生成 · 依据本卡资料" tone="assist"></ai-badge>
+      </view>
+    </block>
+
+    <block wx:else>
+      <scroll-view class="sheet__scroll sheet__scroll--deep" scroll-y>
+        <view wx:if="{{deepStreaming && !deepText}}" class="sheet__phase">正在对照卡片资料…</view>
+        <text wx:if="{{deepText}}" class="sheet__deep" user-select="{{true}}">{{deepText}}</text>
+        <view wx:if="{{deepError}}" class="sheet__error">
+          <text class="sheet__error-text">{{deepError}}</text>
+          <view class="sheet__retry" bindtap="onOpenDeep">重试</view>
+        </view>
+      </scroll-view>
+      <view class="sheet__badge">
+        <ai-badge text="AI 生成 · 依据本卡资料" tone="assist"></ai-badge>
+      </view>
+    </block>
+  </view>
+</view>

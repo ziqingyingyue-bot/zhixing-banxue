@@ -1,0 +1,153 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx 32rpx 64rpx;
+  box-sizing: border-box;
+  background: var(--zx-paper);
+}
+
+.head {
+  padding: 8rpx 4rpx 20rpx;
+}
+
+.head__meta {
+  display: flex;
+  align-items: center;
+}
+
+.head__period {
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  background: var(--zx-primary-soft);
+  font-size: 10px;
+  color: var(--zx-primary);
+}
+
+.head__date {
+  margin-left: 14rpx;
+  font-size: 11px;
+  color: var(--zx-ink-500);
+}
+
+.head__title {
+  display: block;
+  margin-top: 18rpx;
+  font-family: var(--zx-font-serif);
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--zx-ink-900);
+}
+
+.head__lead {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--zx-ink-500);
+}
+
+.editor {
+  margin-top: 8rpx;
+  padding: 24rpx 24rpx 16rpx;
+  border: 1rpx solid var(--zx-line);
+  border-radius: var(--zx-r-lg);
+  background: var(--zx-card);
+}
+
+.editor__input {
+  width: 100%;
+  min-height: 360rpx;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--zx-ink-900);
+}
+
+.editor__ph {
+  color: var(--zx-ink-500);
+}
+
+.editor__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx solid var(--zx-line);
+}
+
+.editor__count {
+  font-size: 11px;
+  color: var(--zx-ink-500);
+}
+
+.editor__count.is-full {
+  color: var(--zx-danger);
+}
+
+.editor__saved {
+  font-size: 11px;
+  color: var(--zx-success);
+}
+
+.prompts {
+  margin-top: 28rpx;
+  padding: 24rpx;
+  border-radius: var(--zx-r-md);
+  background: var(--zx-paper-deep);
+}
+
+.prompts__label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1rpx;
+  color: var(--zx-gold);
+}
+
+.prompts__item {
+  margin-top: 12rpx;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--zx-ink-600);
+}
+
+.actions {
+  margin-top: 36rpx;
+}
+
+.actions__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  padding: 0 4rpx;
+}
+
+.actions__sync {
+  font-size: 11px;
+  color: var(--zx-primary);
+}
+
+.actions__delete {
+  font-size: 11px;
+  color: var(--zx-danger);
+}
+
+.success {
+  margin-top: 24rpx;
+  padding: 20rpx 24rpx;
+  border-left: 6rpx solid var(--zx-success);
+  border-radius: var(--zx-r-sm);
+  background: var(--zx-card);
+}
+
+.success__text {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--zx-ink-600);
+}
+
+.success__link {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 12px;
+  color: var(--zx-primary);
+}

@@ -1,0 +1,88 @@
+<view class="zx-page page">
+  <view wx:if="{{empty}}" class="empty">
+    <zx-empty
+      seal-text="报"
+      title="还没有可分析的数据"
+      desc="至少录入一道错题并完成解析，才能生成掌握度与错因分布。"
+    >
+      <zx-button text="去录入错题" type="primary" size="md" bind:tap="onAdd"></zx-button>
+    </zx-empty>
+  </view>
+
+  <block wx:else>
+    <view class="head">
+      <view class="head__row">
+        <text class="head__title">学情报告</text>
+        <ai-badge text="AI 辅助措辞 · 统计为主" tone="assist"></ai-badge>
+      </view>
+      <text class="head__date">截至 {{todayText}} · 只统计本机已解析的错题</text>
+    </view>
+
+    <view class="hero">
+      <view class="hero__main">
+        <text class="hero__num">{{report.avgMastery}}<text class="hero__unit">%</text></text>
+        <text class="hero__label">平均掌握度</text>
+      </view>
+      <view class="hero__side">
+        <view class="hero__cell">
+          <text class="hero__cell-num">{{report.total}}</text>
+          <text class="hero__cell-label">错题总数</text>
+        </view>
+        <view class="hero__cell">
+          <text class="hero__cell-num hero__cell-num--success">{{report.mastered}}</text>
+          <text class="hero__cell-label">已掌握</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <text class="card__title">学科分布</text>
+      <view class="rows">
+        <view class="row" wx:for="{{report.bySubject}}" wx:key="value">
+          <text class="row__label">{{item.label}}</text>
+          <view class="row__track">
+            <view class="row__fill" style="width: {{item.ratio}}%"></view>
+          </view>
+          <text class="row__value">{{item.count}} 道</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{report.errorTypes.length}}">
+      <text class="card__title">最常见的错因</text>
+      <view class="reasons">
+        <view class="reason" wx:for="{{report.errorTypes}}" wx:key="name">
+          <view class="reason__dot"></view>
+          <text class="reason__name">{{item.name}}</text>
+          <text class="reason__count">{{item.count}} 次</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <text class="card__title">近 7 天新增</text>
+      <view class="days">
+        <view class="day" wx:for="{{report.last7}}" wx:key="label">
+          <view class="day__bar">
+            <view class="day__fill" style="height: {{item.percent}}%"></view>
+          </view>
+          <text class="day__label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card advice">
+      <view class="advice__head">
+        <text class="card__title">下一步建议</text>
+        <ai-badge text="规则生成" tone="assist"></ai-badge>
+      </view>
+      <text class="advice__text">{{report.suggestion}}</text>
+      <text class="advice__note">建议由统计规则拼出，AI 只参与措辞；是否采纳由你决定。</text>
+    </view>
+
+    <view class="actions">
+      <zx-button text="按薄弱点推 5 道题" type="primary" size="lg" block="{{true}}" bind:tap="onPractice"></zx-button>
+      <view class="actions__link" bindtap="onBack">回错题本</view>
+    </view>
+  </block>
+</view>

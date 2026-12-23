@@ -1,0 +1,114 @@
+<!-- 网页模式：config.CHAT_WEBVIEW_URL 非空时整页内嵌，覆盖下面所有原生节点 -->
+<!-- 用自闭合写法：scripts/validate.js 把 web-view 记为 void 标签 -->
+<web-view wx:if="{{webviewUrl}}" src="{{webviewUrl}}" />
+
+<view wx:else class="chat">
+  <view class="chat__nav" style="height: {{navTotal}}px; padding-top: {{statusBarHeight}}px;">
+    <view class="chat__brand">行知伴学</view>
+    <view class="chat__sub">不会的题，先说说你卡在哪儿</view>
+  </view>
+
+  <view wx:if="{{!networkOnline}}" class="chat__offline">
+    <text>当前没有网络，已切换到离线提示</text>
+  </view>
+
+  <scroll-view
+    class="chat__scroll"
+    scroll-y
+    scroll-into-view="{{scrollInto}}"
+    scroll-with-animation="{{false}}"
+    lower-threshold="80"
+    bindscroll="onScroll"
+  >
+    <view class="chat__inner">
+      <view wx:if="{{!messages.length}}" class="chat__welcome">
+        <view class="chat__seal">行知</view>
+        <view class="chat__welcome-title">把题目或卡点发给我</view>
+        <view class="chat__welcome-desc">您好，我是 行知伴学小助手，帮助你个性化学习。文字输入或粘贴题目，我会先问你想到了哪一步，再一起拆开。</view>
+        <view class="chat__chips">
+          <view
+            wx:for="{{starterChips}}"
+            wx:key="*this"
+            class="chat__chip"
+            hover-class="is-pressed"
+            data-text="{{item}}"
+            bindtap="onChip"
+          >{{item}}</view>
+        </view>
+      </view>
+
+      <block wx:for="{{messages}}" wx:key="id">
+        <view id="msg-{{item.id}}">
+          <ai-message message="{{item}}" bind:retry="onRetry"></ai-message>
+        </view>
+      </block>
+
+      <view id="chat-anchor" class="chat__anchor"></view>
+    </view>
+  </scroll-view>
+
+  <view class="chat__composer">
+    <view class="chat__quota">
+      <text>今日剩余 {{quota.remaining}} 次</text>
+      <text wx:if="{{quota.member}}" class="chat__quota-tag">会员</text>
+      <view class="chat__member" hover-class="is-pressed" bindtap="onOpenMember">了解会员</view>
+    </view>
+
+    <view class="chat__box">
+      <!-- 已选图片预览：可单独删除，不占正文 -->
+      <view wx:if="{{photo}}" class="chat__photo">
+        <image class="chat__photo-img" src="{{photo.path}}" mode="aspectFill" />
+        <view class="chat__photo-meta" bindtap="onRetryPhoto">
+          <text class="chat__photo-text">{{photo.uploading ? (photo.stage || '图片上传中…') : (photo.failed ? photo.hint : (photo.stage || '已添加图片'))}}</text>
+        </view>
+        <view class="chat__photo-del" bindtap="onRemovePhoto">删除</view>
+      </view>
+
+      <textarea
+        class="chat__input"
+        value="{{draft}}"
+        placeholder="{{photo ? '可以补一句想问什么…' : '输入或粘贴题目，也可以只说卡在哪一步…'}}"
+        placeholder-class="chat__placeholder"
+        maxlength="2000"
+        auto-height
+        show-confirm-bar="{{false}}"
+        cursor-spacing="24"
+        bindinput="onInput"
+        bindkeyboardheightchange="onKeyboard"
+      ></textarea>
+
+      <view class="chat__actions">
+        <view class="chat__camera" hover-class="is-pressed" bindtap="onCamera">
+          <text>拍照</text>
+        </view>
+        <view class="chat__send {{sending ? 'is-stopping' : ''}}" hover-class="is-pressed" bindtap="onSend">
+          <text>{{sending ? '停止' : '发送'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="chat__hint">{{photo ? '图片会交给 AI 读题，删除后可回到只发文字' : 'AI 会引导思考，不直接代写答案'}}</view>
+  </view>
+
+  <zx-modal
+    show="{{showQuotaModal}}"
+    title="今天的免费额度用完了"
+    desc="明天 0 点自动恢复 {{quota.free}} 次。可以先看看历史对话，或者稍后再来。"
+    bind:close="onQuotaClose"
+  >
+    <view class="chat__quota-panel">
+      <view class="chat__quota-row">
+        <text>今日已用</text>
+        <text>{{quota.used}} / {{quota.free}} 次</text>
+      </view>
+      <view class="chat__quota-row">
+        <text>恢复时间</text>
+        <text>明天 00:00</text>
+      </view>
+    </view>
+    <view slot="footer" class="chat__quota-footer">
+      <zx-button text="再想想" type="ghost" size="md" block bind:tap="onQuotaClose"></zx-button>
+      <zx-button text="了解会员权益" type="primary" size="md" block bind:tap="onOpenMember"></zx-button>
+    </view>
+  </zx-modal>
+</view>

@@ -1,0 +1,3 @@
+<view class="zx-card {{padded ? 'is-padded' : ''}} {{tone === 'soft' ? 'is-soft' : ''}} {{tone === 'outline' ? 'is-outline' : ''}}">
+  <slot></slot>
+</view>

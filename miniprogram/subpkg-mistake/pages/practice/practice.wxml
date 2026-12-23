@@ -1,0 +1,119 @@
+<view class="zx-page page">
+  <view class="tabs">
+    <view class="tab {{mode === 'practice' ? 'tab--on' : ''}}" data-mode="practice" bindtap="onMode">推题练习</view>
+    <view class="tab {{mode === 'review' ? 'tab--on' : ''}}" data-mode="review" bindtap="onMode">微复习</view>
+  </view>
+
+  <block wx:if="{{!empty && !finished && current}}">
+    <view class="bar">
+      <text class="bar__progress">{{progress}}</text>
+      <text class="bar__meta">{{mode === 'review' ? '先讲一遍，再对照' : '先想再看提示'}}</text>
+    </view>
+    <view class="bar__track">
+      <view class="bar__fill" style="width: {{percent}}%"></view>
+    </view>
+
+    <view class="question">
+      <view class="question__tags">
+        <view class="question__tag"><zx-tag text="{{current.subjectLabel}}" tone="red" size="sm"></zx-tag></view>
+        <view class="question__tag"><zx-tag text="{{current.errorType}}" tone="ink" size="sm"></zx-tag></view>
+      </view>
+
+      <text wx:if="{{mode === 'practice' || flipped}}" class="question__stem">{{current.stem}}</text>
+
+      <view wx:else class="mask">
+        <text class="mask__title">{{current.knowledge[0] || current.subjectLabel}}</text>
+        <text class="mask__desc">先别急着看题。用自己的话讲一遍：这类题的切入点是什么？</text>
+      </view>
+    </view>
+
+    <view wx:if="{{mode === 'practice'}}" class="card">
+      <text class="card__title">先写思路</text>
+      <textarea
+        class="card__textarea"
+        value="{{practiceText}}"
+        maxlength="600"
+        placeholder="写出你的切入点或第一步，不写也可以。"
+        placeholder-class="ph"
+        auto-height="{{true}}"
+        bindinput="onInput"
+      ></textarea>
+      <view class="toggle" hover-class="is-pressed" bindtap="onToggleHint">
+        {{showHint ? '收起提示' : '卡住了，看提示'}}
+      </view>
+      <view wx:if="{{showHint}}" class="hint">
+        <text class="hint__label">关键一步</text>
+        <text class="hint__text">{{current.keyIdea}}</text>
+        <view class="hint__steps">
+          <text class="hint__step" wx:for="{{current.steps}}" wx:key="title">{{index + 1}}. {{item.title}}：{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{mode === 'review' && flipped}}" class="card">
+      <text class="card__title">对照讲解</text>
+      <view class="hint hint--flat">
+        <text class="hint__label">关键一步</text>
+        <text class="hint__text">{{current.keyIdea}}</text>
+        <view class="hint__steps">
+          <text class="hint__step" wx:for="{{current.steps}}" wx:key="title">{{index + 1}}. {{item.title}}：{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{mode === 'practice'}}" class="actions">
+      <view class="actions__ghost" hover-class="is-pressed" bindtap="onSkip">跳过</view>
+      <view class="actions__bad" hover-class="is-pressed" data-correct="false" bindtap="onJudge">还是错</view>
+      <view class="actions__good" hover-class="is-pressed" data-correct="true" bindtap="onJudge">做对了</view>
+    </view>
+
+    <view wx:if="{{mode === 'review'}}" class="actions actions--wrap">
+      <view class="actions__ghost actions__ghost--wide" hover-class="is-pressed" bindtap="onFlip">
+        {{flipped ? '收起背面' : '翻到背面'}}
+      </view>
+    </view>
+
+    <view wx:if="{{mode === 'review' && flipped}}" class="rating">
+      <view class="rating__item" data-correct="false" bindtap="onRate">
+        <text class="rating__label">忘了</text>
+        <text class="rating__desc">明天再来</text>
+      </view>
+      <view class="rating__item" data-correct="false" bindtap="onRate">
+        <text class="rating__label">模糊</text>
+        <text class="rating__desc">明天再来</text>
+      </view>
+      <view class="rating__item rating__item--good" data-correct="true" bindtap="onRate">
+        <text class="rating__label">记得</text>
+        <text class="rating__desc">拉长间隔</text>
+      </view>
+    </view>
+
+    <text class="foot-note">判断由你自己做，系统只记录掌握度并安排下一次复习。</text>
+  </block>
+
+  <view wx:if="{{empty}}" class="empty">
+    <zx-empty
+      seal-text="空"
+      title="{{mode === 'review' ? '暂时没有要复习的题' : '还没有可以练习的错题'}}"
+      desc="{{mode === 'review' ? '先把错题的掌握度标成「还没懂 / 有点懂」，或明天再来。' : '先录入一道错题，推题只从你的错题里挑。'}}"
+    >
+      <zx-button text="去录入错题" type="primary" size="md" bind:tap="onAdd"></zx-button>
+    </zx-empty>
+  </view>
+
+  <view wx:if="{{finished}}" class="finish">
+    <view class="finish__seal">毕</view>
+    <text class="finish__title">{{mode === 'review' ? '这一轮复习完成' : '这组题做完了'}}</text>
+    <text class="finish__desc">
+      {{mode === 'review' ? '复习了 ' + done + ' 张卡，记得 ' + correct + ' 张。' : '做了 ' + done + ' 题，自评做对 ' + correct + ' 题。'}}
+    </text>
+    <text class="finish__note">做对的题会拉长复习间隔，做错的题明天再出现。</text>
+    <view class="finish__actions">
+      <zx-button text="再来一组" type="primary" size="md" block="{{true}}" bind:tap="onRestart"></zx-button>
+      <view class="finish__links">
+        <text class="finish__link" bindtap="onReport">看学情报告</text>
+        <text class="finish__link" bindtap="onBack">回错题本</text>
+      </view>
+    </view>
+  </view>
+</view>

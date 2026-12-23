@@ -1,0 +1,4 @@
+<view class="zx-tag zx-tag--{{tone}} {{size === 'sm' ? 'is-sm' : ''}}">
+  <text wx:if="{{text}}">{{text}}</text>
+  <slot wx:else></slot>
+</view>

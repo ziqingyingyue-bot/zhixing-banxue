@@ -1,0 +1,28 @@
+.webchat-fallback {
+  min-height: 100vh;
+  padding: 120rpx 48rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--zx-paper, #FAF7F2);
+}
+
+.webchat-fallback__title {
+  font-size: 19px;
+  color: var(--zx-ink-900, #1F1B18);
+  margin-bottom: 16rpx;
+}
+
+.webchat-fallback__desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--zx-ink-600, #6B615A);
+  text-align: center;
+}
+
+.webchat-fallback__tip {
+  margin-top: 24rpx;
+  font-size: 13px;
+  color: var(--zx-ink-500, #8C817A);
+}

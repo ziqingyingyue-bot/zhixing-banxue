@@ -1,0 +1,166 @@
+<view class="page">
+  <view class="stats">
+    <view class="stat">
+      <text class="stat__num">{{stats.checkins}}</text>
+      <text class="stat__label">累计打卡</text>
+    </view>
+    <view class="stat">
+      <text class="stat__num">{{stats.streak}}</text>
+      <text class="stat__label">连续天数</text>
+    </view>
+    <view class="stat">
+      <text class="stat__num">{{stats.cardsRead}}</text>
+      <text class="stat__label">读过卡片</text>
+    </view>
+    <view class="stat">
+      <text class="stat__num">{{stats.notes}}</text>
+      <text class="stat__label">写心得</text>
+    </view>
+  </view>
+
+  <view class="report-entry" hover-class="is-pressed" bindtap="onOpenReport">
+    <view class="report-entry__main">
+      <view class="report-entry__title-row">
+        <text class="report-entry__title">红色学习报告</text>
+        <zx-tag wx:if="{{!vip}}" text="会员" tone="gold" size="sm"></zx-tag>
+        <zx-tag wx:else text="已解锁" tone="red" size="sm"></zx-tag>
+      </view>
+      <text class="report-entry__desc">统计这段时间的阅读、打卡与心得，并给下一步建议。规则统计为主，AI 只辅助措辞。</text>
+    </view>
+    <text class="report-entry__arrow">›</text>
+  </view>
+
+  <view class="links">
+    <view class="link" hover-class="is-pressed" bindtap="onOpenCalendar">
+      <text class="link__name">打卡日历</text>
+      <text class="link__arrow">›</text>
+    </view>
+    <view class="link" hover-class="is-pressed" bindtap="onOpenTopics">
+      <text class="link__name">主题合集</text>
+      <text class="link__arrow">›</text>
+    </view>
+    <view class="link" hover-class="is-pressed" bindtap="onSyncHint">
+      <text class="link__name">云同步说明</text>
+      <text class="link__badge">{{formal ? '已绑定手机号' : '未绑定'}}</text>
+      <text class="link__arrow">›</text>
+    </view>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{tab === 'notes' ? 'tab--on' : ''}}" data-tab="notes" bindtap="onSwitchTab">
+      <text class="tab__text">心得 {{notes.length}}</text>
+    </view>
+    <view class="tab {{tab === 'favorites' ? 'tab--on' : ''}}" data-tab="favorites" bindtap="onSwitchTab">
+      <text class="tab__text">收藏 {{favorites.length}}</text>
+    </view>
+  </view>
+
+  <block wx:if="{{tab === 'notes'}}">
+    <view
+      wx:for="{{notes}}"
+      wx:key="cardId"
+      class="item"
+      hover-class="is-pressed"
+      data-id="{{item.cardId}}"
+      bindtap="onOpenNote"
+    >
+      <view class="item__top">
+        <text class="item__date">{{item.date}}</text>
+        <text wx:if="{{!item.synced}}" class="item__local">本机</text>
+      </view>
+      <text class="item__title">{{item.title}}</text>
+      <text class="item__excerpt">{{item.excerpt}}</text>
+      <text class="item__time">更新于 {{item.updatedAt}}</text>
+    </view>
+
+    <zx-empty
+      wx:if="{{!notes.length}}"
+      title="还没有写过心得"
+      desc="读一张卡片，写 50 字。比起只收藏，写下来更容易记住。"
+      seal-text="记"
+    >
+      <zx-button text="去今天的卡片" size="sm" bind:tap="onOpenCalendar"></zx-button>
+    </zx-empty>
+  </block>
+
+  <block wx:else>
+    <view
+      wx:for="{{favorites}}"
+      wx:key="id"
+      class="item"
+      hover-class="is-pressed"
+      data-id="{{item.id}}"
+      bindtap="onOpenCard"
+    >
+      <text class="item__date">{{item.date}}</text>
+      <text class="item__title">{{item.title}}</text>
+      <text class="item__excerpt">{{item.summary}}</text>
+    </view>
+
+    <zx-empty
+      wx:if="{{!favorites.length}}"
+      title="还没有收藏卡片"
+      desc="在卡片详情点「收藏」，之后可以在这里找到。"
+      seal-text="藏"
+    >
+      <zx-button text="去今天的卡片" size="sm" bind:tap="onOpenCalendar"></zx-button>
+    </zx-empty>
+  </block>
+
+  <view class="footnote">
+    <text class="footnote__text">心得与收藏默认保存在本机；绑定手机号后，后续接入的云同步会使用账号数据。注销账号会一并删除云端数据。</text>
+  </view>
+</view>
+
+<view wx:if="{{reportShow}}" class="mask" catchtouchmove="noop" bindtap="onCloseReport">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet__head">
+      <text class="sheet__title">红色学习报告</text>
+      <text class="sheet__close" bindtap="onCloseReport">×</text>
+    </view>
+    <scroll-view class="sheet__scroll" scroll-y>
+      <view class="report-grid">
+        <view class="report-cell">
+          <text class="report-cell__num">{{report.cardsRead}}</text>
+          <text class="report-cell__label">读过卡片</text>
+        </view>
+        <view class="report-cell">
+          <text class="report-cell__num">{{report.checkins}}</text>
+          <text class="report-cell__label">累计打卡</text>
+        </view>
+        <view class="report-cell">
+          <text class="report-cell__num">{{report.notes}}</text>
+          <text class="report-cell__label">心得条数</text>
+        </view>
+        <view class="report-cell">
+          <text class="report-cell__num">{{report.favorites}}</text>
+          <text class="report-cell__label">收藏卡片</text>
+        </view>
+      </view>
+
+      <text class="report-copy">{{report.copy}}</text>
+
+      <view class="report-badge">
+        <ai-badge text="规则统计 · AI 辅助措辞" tone="assist"></ai-badge>
+      </view>
+      <text class="report-time">统计时间：{{report.updatedText}}</text>
+    </scroll-view>
+  </view>
+</view>
+
+<zx-modal
+  show="{{lockShow}}"
+  title="红色学习报告是会员权益"
+  desc="报告会统计阅读、打卡与心得，并给出下一步建议。免费版可继续阅读今日与近 7 天卡片。"
+  mask-closable="{{true}}"
+  bindclose="onCloseLock"
+>
+  <view slot="footer" class="modal-footer">
+    <view class="modal-footer__btn">
+      <zx-button text="先不看" size="sm" type="ghost" bind:tap="onCloseLock"></zx-button>
+    </view>
+    <view class="modal-footer__btn">
+      <zx-button text="了解会员" size="sm" bind:tap="onGoMembership"></zx-button>
+    </view>
+  </view>
+</zx-modal>

@@ -1,0 +1,8 @@
+<!-- 网页版答疑：整页内嵌；web-view 用自闭合写法（scripts/validate.js 把它记为 void 标签） -->
+<web-view wx:if="{{url}}" src="{{url}}" />
+
+<view wx:else class="webchat-fallback">
+  <view class="webchat-fallback__title">网页暂时打不开</view>
+  <view class="webchat-fallback__desc">{{error}}</view>
+  <view class="webchat-fallback__tip">也可以回到「问答」页直接用文字提问。</view>
+</view>

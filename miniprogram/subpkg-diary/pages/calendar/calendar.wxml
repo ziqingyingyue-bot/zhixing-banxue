@@ -1,0 +1,71 @@
+<view class="page">
+  <view class="cal">
+    <view class="cal__head">
+      <view class="cal__nav" hover-class="is-pressed" bindtap="onPrev">‹</view>
+      <view class="cal__title">
+        <text class="cal__month">{{monthLabel}}</text>
+        <text class="cal__today" bindtap="onToday">回到今天</text>
+      </view>
+      <view class="cal__nav" hover-class="is-pressed" bindtap="onNext">›</view>
+    </view>
+
+    <view class="cal__week">
+      <text wx:for="{{week}}" wx:key="*this" class="cal__weekday">{{item}}</text>
+    </view>
+
+    <view wx:for="{{weeks}}" wx:key="key" class="cal__row">
+      <view
+        wx:for="{{item.days}}"
+        wx:for-item="day"
+        wx:key="key"
+        class="cal__cell {{day.inMonth ? '' : 'cal__cell--out'}} {{day.isToday ? 'cal__cell--today' : ''}} {{day.hasCard ? 'cal__cell--has' : ''}} {{day.locked ? 'cal__cell--locked' : ''}}"
+        data-in-month="{{day.inMonth}}"
+        data-date="{{day.date}}"
+        data-has-card="{{day.hasCard}}"
+        data-locked="{{day.locked}}"
+        data-card-id="{{day.cardId}}"
+        bindtap="onTapDay"
+      >
+        <text class="cal__day">{{day.day}}</text>
+        <view wx:if="{{day.hasCard}}" class="cal__dot {{day.locked ? 'cal__dot--locked' : ''}}"></view>
+        <text wx:if="{{day.checked}}" class="cal__check">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="legend">
+    <view class="legend__item">
+      <view class="legend__dot"></view>
+      <text class="legend__text">有卡片</text>
+    </view>
+    <view class="legend__item">
+      <view class="legend__dot legend__dot--locked"></view>
+      <text class="legend__text">会员可读</text>
+    </view>
+    <view class="legend__item">
+      <text class="legend__check">✓</text>
+      <text class="legend__text">已打卡</text>
+    </view>
+  </view>
+
+  <view class="note">
+    <text class="note__text">每天一张卡片，按日期排列。免费可回看最近 7 天（含今天）；更早的卡片点开后会提示开通会员。打卡记录不会因为漏打卡而清零。</text>
+  </view>
+
+  <zx-modal
+    show="{{lockShow}}"
+    title="这张卡片需要会员"
+    desc="{{lockDate}} 的卡片发布时间较早。免费可回看最近 7 天，开通会员后可读全部历史卡片与深度解读。"
+    mask-closable="{{true}}"
+    bindclose="onCloseLock"
+  >
+    <view slot="footer" class="modal-footer">
+      <view class="modal-footer__btn">
+        <zx-button text="先不看" size="sm" type="ghost" bind:tap="onCloseLock"></zx-button>
+      </view>
+      <view class="modal-footer__btn">
+        <zx-button text="了解会员" size="sm" bind:tap="onGoMembership"></zx-button>
+      </view>
+    </view>
+  </zx-modal>
+</view>

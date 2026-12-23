@@ -1,0 +1,124 @@
+<view class="zx-page ais">
+  <view class="ais__head">
+    <view class="ais__title">AI 端点设置</view>
+    <view class="ais__desc">填写兼容 OpenAI 协议的接口地址、模型与自己的 API Key。用自己的 Key 时<text class="ais__hl">不扣平台次数</text>，成本由你自己承担。</view>
+  </view>
+
+  <!-- 状态条：一眼看出当前计费方式 -->
+  <view class="ais__status ais__status--{{remote.billing === 'byok' ? 'ok' : (remote.configured ? 'idle' : 'none')}}">
+    <text class="ais__status-dot"></text>
+    <view class="ais__status-main">
+      <text class="ais__status-title" wx:if="{{loading}}">正在读取配置…</text>
+      <text class="ais__status-title" wx:elif="{{offline}}">未连接服务端，暂时无法配置</text>
+      <text class="ais__status-title" wx:elif="{{remote.billing === 'byok'}}">正在使用自己的 Key · 不扣平台次数</text>
+      <text class="ais__status-title" wx:elif="{{remote.configured}}">已保存自己的 Key，但未启用 · 仍按次数计费</text>
+      <text class="ais__status-title" wx:else>未配置 · 使用平台 Key，按次数计费</text>
+      <text class="ais__status-note" wx:if="{{remote.hint}}">当前 Key：{{remote.hint}}</text>
+      <text class="ais__status-note" wx:if="{{remote.lastError}}">最近失败：{{remote.lastError}}</text>
+    </view>
+  </view>
+
+  <!-- 快捷预填 -->
+  <view class="ais__presets">
+    <view
+      wx:for="{{presets}}"
+      wx:key="key"
+      class="ais__preset"
+      hover-class="is-pressed"
+      data-key="{{item.key}}"
+      bindtap="onPreset"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="ais__card">
+    <view class="ais__field">
+      <text class="ais__label">接口地址</text>
+      <input
+        class="ais__input"
+        type="text"
+        value="{{form.baseUrl}}"
+        placeholder="https://api.deepseek.com"
+        placeholder-class="ais__placeholder"
+        data-field="baseUrl"
+        bindinput="onInput"
+      />
+      <text class="ais__hint">不含 /v1/chat/completions，补全路径单独填</text>
+    </view>
+
+    <view class="ais__field">
+      <text class="ais__label">模型名</text>
+      <input
+        class="ais__input"
+        type="text"
+        value="{{form.model}}"
+        placeholder="deepseek-chat"
+        placeholder-class="ais__placeholder"
+        data-field="model"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="ais__field">
+      <text class="ais__label">补全路径</text>
+      <input
+        class="ais__input"
+        type="text"
+        value="{{form.path}}"
+        placeholder="/v1/chat/completions"
+        placeholder-class="ais__placeholder"
+        data-field="path"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="ais__field">
+      <view class="ais__label-row">
+        <text class="ais__label">我的 API Key</text>
+        <text class="ais__toggle" bindtap="onToggleKey">{{showKey ? '隐藏' : '显示'}}</text>
+      </view>
+      <input
+        class="ais__input"
+        password="{{!showKey}}"
+        value="{{form.apiKey}}"
+        placeholder="{{remote.configured ? '留空则沿用已保存的 Key' : '粘贴你的 API Key'}}"
+        placeholder-class="ais__placeholder"
+        data-field="apiKey"
+        bindinput="onInput"
+      />
+      <text class="ais__hint">留空保存＝保持原 Key 不变；服务端只回显掩码</text>
+    </view>
+  </view>
+
+  <!-- 启用开关 -->
+  <view class="ais__switch-row" bindtap="onToggleEnabled" hover-class="is-pressed">
+    <view class="ais__switch-main">
+      <text class="ais__switch-title">启用我的 Key</text>
+      <text class="ais__switch-note">开启后全部 AI 功能走你的 Key，不扣平台次数；关闭则恢复按次数计费</text>
+    </view>
+    <view class="ais__switch {{form.enabled ? 'is-on' : ''}}">
+      <view class="ais__switch-knob"></view>
+    </view>
+  </view>
+
+  <!-- 测试结果 -->
+  <view wx:if="{{testResult}}" class="ais__result ais__result--{{testResult.ok ? 'ok' : 'fail'}}">
+    <text class="ais__result-title">{{testResult.ok ? '连接测试通过' : '连接测试失败'}}</text>
+    <text class="ais__result-text">{{testResult.text}}</text>
+    <text class="ais__result-reply" wx:if="{{testResult.reply}}">模型回复：{{testResult.reply}}</text>
+  </view>
+
+  <view class="ais__actions">
+    <zx-button text="{{testing ? '测试中…' : '测试连接'}}" type="secondary" size="md" block loading="{{testing}}" bind:tap="onTest"></zx-button>
+    <zx-button text="{{saving ? '保存中…' : '保存配置'}}" type="primary" size="md" block loading="{{saving}}" bind:tap="onSave"></zx-button>
+  </view>
+
+  <view class="ais__danger" wx:if="{{remote.configured}}" bindtap="onClearKey" hover-class="is-pressed">
+    清除我的 Key，恢复平台计费
+  </view>
+
+  <view class="ais__foot">
+    <text>· Key 经 AES-256-GCM 加密后存库，接口只返回掩码</text>
+    <text>· 用自己的 Key 时不扣平台次数，但模型调用费用由你的 Key 承担</text>
+    <text>· 不填则使用平台 Key，按免费/会员额度计次</text>
+  </view>
+</view>

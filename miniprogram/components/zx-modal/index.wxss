@@ -1,0 +1,77 @@
+.zx-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.zx-modal__mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(31, 27, 24, 0.45);
+  animation: zx-fade-in var(--zx-dur-base) var(--zx-ease);
+}
+
+.zx-modal__panel {
+  position: relative;
+  width: 100%;
+  max-width: 750rpx;
+  background: var(--zx-card);
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 48rpx 40rpx calc(32rpx + env(safe-area-inset-bottom));
+  animation: zx-slide-up var(--zx-dur-slow) var(--zx-ease);
+}
+
+.zx-modal__title {
+  font-family: var(--zx-font-serif);
+  font-size: var(--zx-fs-h2);
+  line-height: 1.4;
+  color: var(--zx-ink-900);
+  text-align: center;
+}
+
+.zx-modal__desc {
+  margin-top: 12rpx;
+  font-size: var(--zx-fs-caption);
+  line-height: 1.6;
+  color: var(--zx-ink-500);
+  text-align: center;
+}
+
+.zx-modal__body {
+  margin-top: 32rpx;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.zx-modal__footer {
+  margin-top: 40rpx;
+  display: flex;
+  gap: 20rpx;
+}
+
+.zx-modal__footer:empty {
+  display: none;
+}
+
+@keyframes zx-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zx-slide-up {
+  from {
+    transform: translateY(48rpx);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

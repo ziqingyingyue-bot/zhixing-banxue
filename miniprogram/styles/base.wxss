@@ -1,0 +1,87 @@
+/* 基础排版与通用布局 */
+page {
+  background: var(--zx-paper);
+  color: var(--zx-ink-900);
+  font-family: var(--zx-font-sans);
+  font-size: var(--zx-fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+button,
+input,
+textarea,
+scroll-view {
+  box-sizing: border-box;
+}
+
+.zx-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--zx-paper);
+}
+
+.zx-body {
+  flex: 1;
+  min-height: 0;
+}
+
+.zx-section {
+  padding: 0 var(--zx-s4);
+}
+
+.zx-section-title {
+  font-family: var(--zx-font-serif);
+  font-size: var(--zx-fs-h2);
+  line-height: 1.5;
+  color: var(--zx-ink-900);
+  letter-spacing: 0.5px;
+}
+
+.zx-muted {
+  color: var(--zx-ink-600);
+}
+
+.zx-caption {
+  font-size: var(--zx-fs-caption);
+  line-height: 1.55;
+  color: var(--zx-ink-500);
+}
+
+.zx-serif {
+  font-family: var(--zx-font-serif);
+}
+
+.zx-hairline {
+  height: 1rpx;
+  background: var(--zx-line);
+}
+
+/* 朱砂印章（品牌符号，不用于按钮） */
+.zx-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 12rpx;
+  border: 2rpx solid var(--zx-primary);
+  color: var(--zx-primary);
+  font-family: var(--zx-font-serif);
+  font-size: 17px;
+  line-height: 1;
+  background: var(--zx-primary-soft);
+  flex-shrink: 0;
+}
+
+/* 点击反馈 */
+.is-pressed {
+  opacity: 0.72;
+}
+
+.zx-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}

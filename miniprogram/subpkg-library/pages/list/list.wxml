@@ -1,0 +1,92 @@
+<view class="zx-page path">
+  <view wx:if="{{loading}}" class="path__loading">
+    <zx-skeleton rows="{{5}}"></zx-skeleton>
+  </view>
+
+  <block wx:elif="{{isDetail}}">
+    <view wx:if="{{!list}}" class="path__missing">
+      <zx-empty seal-text="单" title="书单不存在" desc="可能已下线，回书库看看其他书单。"></zx-empty>
+    </view>
+
+    <block wx:else>
+      <view class="path__head">
+        <zx-tag text="{{list.level}}" tone="gold" size="sm"></zx-tag>
+        <text class="path__title">{{list.title}}</text>
+        <text class="path__subtitle">{{list.subtitle}}</text>
+        <text class="path__intro">{{list.intro}}</text>
+        <text class="path__meta">共 {{items.length}} 本 · 按顺序读，比随机翻更有效</text>
+      </view>
+
+      <view class="path__timeline">
+        <view wx:for="{{items}}" wx:key="key" class="path__node">
+          <view class="path__rail">
+            <view class="path__dot {{item.locked ? 'is-locked' : ''}}">{{item.index}}</view>
+            <view wx:if="{{index < items.length - 1}}" class="path__line"></view>
+          </view>
+
+          <view class="path__card" data-id="{{item.id}}" data-index="{{index}}" data-locked="{{item.locked}}" bindtap="onNodeTap">
+            <view class="path__card-head">
+              <view class="path__mini" style="background: {{item.accent}}">{{item.index}}</view>
+              <view class="path__card-main">
+                <text class="path__book-title">{{item.title}}</text>
+                <text class="path__book-meta">{{item.author}} · {{item.category}}</text>
+              </view>
+              <zx-tag wx:if="{{item.statusText}}" text="{{item.statusText}}" tone="red" size="sm"></zx-tag>
+            </view>
+            <text class="path__why">{{item.why}}</text>
+            <view wx:if="{{item.locked}}" class="path__lock">
+              <text class="path__lock-text">会员解锁本段路径与阅读进度</text>
+              <text class="path__lock-link">了解会员 ›</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="path__note">书单只提供书目与阅读顺序说明，不提供全文、下载与语音；摘录需回到书籍详情查看。</view>
+      <view class="path__cta">
+        <zx-button text="去我的书库" type="secondary" block="{{true}}" bind:tap="goShelf"></zx-button>
+      </view>
+    </block>
+  </block>
+
+  <block wx:else>
+    <view class="path__head">
+      <text class="path__eyebrow">红色书库 · 主题书单</text>
+      <text class="path__title">按一条线读下去</text>
+      <text class="path__intro">书单不是排行榜，是一条有先后顺序的阅读线。先读哪本、为什么排在这里，都写在每一段里。</text>
+    </view>
+
+    <view class="path__lists">
+      <view
+        wx:for="{{lists}}"
+        wx:key="id"
+        class="path__list-card"
+        data-id="{{item.id}}"
+        bindtap="onOpenList"
+        hover-class="is-pressed"
+      >
+        <view class="path__list-top">
+          <view class="path__list-bar" style="background: {{item.accent}}"></view>
+          <zx-tag text="{{item.level}}" tone="outline" size="sm"></zx-tag>
+        </view>
+        <text class="path__list-title">{{item.title}}</text>
+        <text class="path__list-sub">{{item.subtitle}}</text>
+        <text class="path__list-intro">{{item.intro}}</text>
+        <view class="path__list-foot">
+          <view class="path__spines">
+            <view
+              wx:for="{{item.covers}}"
+              wx:for-item="cover"
+              wx:key="id"
+              class="path__spine"
+              style="background: {{cover.accent}}"
+            >{{cover.title}}</view>
+          </view>
+          <text class="path__count">{{item.count}} 本 ›</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="path__note">读完后可在书籍详情标记「已读完」，笔记与阅读状态保存在我的书库。</view>
+  </block>
+</view>

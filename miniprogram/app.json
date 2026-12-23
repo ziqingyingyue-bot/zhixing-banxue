@@ -1,0 +1,117 @@
+{
+  "pages": [
+    "pages/chat/index",
+    "pages/mistake/index",
+    "pages/diary/index",
+    "pages/library/index",
+    "pages/mine/index",
+    "pages/webchat/index"
+  ],
+  "subPackages": [
+    {
+      "root": "subpkg-mistake",
+      "name": "mistake",
+      "pages": [
+        "pages/edit/edit",
+        "pages/detail/detail",
+        "pages/practice/practice",
+        "pages/report/report"
+      ]
+    },
+    {
+      "root": "subpkg-diary",
+      "name": "diary",
+      "pages": [
+        "pages/detail/detail",
+        "pages/calendar/calendar",
+        "pages/topic/topic",
+        "pages/note/note",
+        "pages/mine/mine"
+      ]
+    },
+    {
+      "root": "subpkg-library",
+      "name": "library",
+      "pages": [
+        "pages/book/book",
+        "pages/list/list",
+        "pages/mine/mine"
+      ]
+    },
+    {
+      "root": "subpkg-mine",
+      "name": "mine",
+      "pages": [
+        "pages/membership/membership",
+        "pages/aisettings/aisettings"
+      ]
+    },
+    {
+      "root": "subpkg-legal",
+      "name": "legal",
+      "pages": [
+        "pages/agreement/agreement"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarTitleText": "行知伴学",
+    "navigationBarBackgroundColor": "#FAF7F2",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FAF7F2",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8C817A",
+    "selectedColor": "#B5392D",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/chat/index",
+        "text": "问答",
+        "iconPath": "assets/icons/chat.png",
+        "selectedIconPath": "assets/icons/chat-active.png"
+      },
+      {
+        "pagePath": "pages/mistake/index",
+        "text": "错题",
+        "iconPath": "assets/icons/mistake.png",
+        "selectedIconPath": "assets/icons/mistake-active.png"
+      },
+      {
+        "pagePath": "pages/diary/index",
+        "text": "日记",
+        "iconPath": "assets/icons/diary.png",
+        "selectedIconPath": "assets/icons/diary-active.png"
+      },
+      {
+        "pagePath": "pages/library/index",
+        "text": "书库",
+        "iconPath": "assets/icons/library.png",
+        "selectedIconPath": "assets/icons/library-active.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "assets/icons/mine.png",
+        "selectedIconPath": "assets/icons/mine-active.png"
+      }
+    ]
+  },
+  "usingComponents": {
+    "zx-button": "/components/zx-button/index",
+    "zx-card": "/components/zx-card/index",
+    "zx-tag": "/components/zx-tag/index",
+    "zx-empty": "/components/zx-empty/index",
+    "zx-skeleton": "/components/zx-skeleton/index",
+    "zx-modal": "/components/zx-modal/index",
+    "ai-badge": "/components/ai-badge/index",
+    "ai-message": "/components/ai-message/index",
+    "kp-trace": "/components/kp-trace/index",
+    "source-card": "/components/source-card/index"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

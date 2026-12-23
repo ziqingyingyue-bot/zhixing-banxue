@@ -1,0 +1,60 @@
+<view class="page">
+  <zx-empty
+    wx:if="{{notFound}}"
+    title="没有找到这张卡片"
+    desc="返回后在日记首页重新进入。"
+    seal-text="缺"
+  ></zx-empty>
+
+  <block wx:else>
+    <view class="head">
+      <view class="head__meta">
+        <text class="head__period">{{card.period}}</text>
+        <text class="head__date">{{card.date}}</text>
+      </view>
+      <text class="head__title">{{card.title}}</text>
+      <text class="head__lead">只写自己的理解，不必复述原文。心得默认保存在本机。</text>
+    </view>
+
+    <view class="editor">
+      <textarea
+        class="editor__input"
+        maxlength="{{noteMax}}"
+        value="{{draft}}"
+        placeholder="这张卡让你想到什么？和今天的学习、生活有什么联系？"
+        placeholder-class="editor__ph"
+        bindinput="onInput"
+        auto-height="{{true}}"
+        cursor-spacing="120"
+      ></textarea>
+      <view class="editor__bar">
+        <text class="editor__count {{count >= noteMax ? 'is-full' : ''}}">{{count}}/{{noteMax}}</text>
+        <text wx:if="{{saved}}" class="editor__saved">已保存</text>
+      </view>
+    </view>
+
+    <view class="prompts">
+      <text class="prompts__label">可以这样写</text>
+      <view class="prompts__item">用一句话概括这张卡在讲什么</view>
+      <view class="prompts__item">它和你之前了解的历史有什么联系</view>
+      <view class="prompts__item">今天的学习里，哪一点可以用上</view>
+    </view>
+
+    <view class="actions">
+      <zx-button
+        text="{{saved ? '再存一次' : '保存心得'}}"
+        block="{{true}}"
+        bind:tap="onSave"
+      ></zx-button>
+      <view class="actions__row">
+        <text class="actions__sync" bindtap="onSyncHint">{{formal ? '查看同步说明' : '如何云同步'}}</text>
+        <text wx:if="{{draft}}" class="actions__delete" bindtap="onDelete">删除</text>
+      </view>
+    </view>
+
+    <view wx:if="{{saved}}" class="success">
+      <text class="success__text">已保存在本机，换设备前请先绑定手机号。</text>
+      <text class="success__link" bindtap="onBackToCard">回到卡片 ›</text>
+    </view>
+  </block>
+</view>

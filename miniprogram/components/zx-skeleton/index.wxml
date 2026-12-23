@@ -1,0 +1,11 @@
+<view class="zx-skel">
+  <view wx:if="{{avatar}}" class="zx-skel__avatar"></view>
+  <view class="zx-skel__lines">
+    <view
+      wx:for="{{widths}}"
+      wx:key="index"
+      class="zx-skel__bar"
+      style="width: {{item}}%"
+    ></view>
+  </view>
+</view>

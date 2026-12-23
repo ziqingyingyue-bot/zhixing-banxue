@@ -1,0 +1,96 @@
+/* 设计 Token —— 纸墨朱砂 · 朱批圈点
+ * 字号用 px（保证 320pt 屏不缩水），间距用 rpx（对齐 750 设计稿）。
+ * 深色模式变量集中在文件末尾，V2 打开 darkmode 时挂到根节点 .theme-dark。
+ */
+page {
+  /* 主色：朱砂 */
+  --zx-primary: #B5392D;
+  --zx-primary-press: #932C24;
+  --zx-primary-soft: #FBEEEC;
+  --zx-primary-ghost: rgba(181, 57, 45, 0.08);
+
+  /* 辅助色 */
+  --zx-indigo: #2F5568;
+  --zx-gold: #8F6C2F;
+  --zx-gold-soft: #F6EEDF;
+  --zx-success: #2E7D5B;
+  --zx-success-soft: #E9F3EE;
+  --zx-warning: #8F5C12;
+  --zx-warning-soft: #FBF0DD;
+  --zx-danger: #A32B22;
+
+  /* 墨色 */
+  --zx-ink-900: #1F1B18;
+  --zx-ink-700: #4A413B;
+  --zx-ink-600: #6B615A;
+  --zx-ink-500: #8C817A;
+  --zx-ink-300: #D9CFC6;
+  --zx-ink-200: #E8E1DA;
+  --zx-ink-100: #F2EDE7;
+
+  /* 纸面 */
+  --zx-paper: #FAF7F2;
+  --zx-paper-deep: #F4EEE7;
+  --zx-card: #FFFFFF;
+  --zx-line: rgba(31, 27, 24, 0.08);
+
+  /* 字体 */
+  --zx-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  --zx-font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
+
+  --zx-fs-display: 28px;
+  --zx-fs-h1: 22px;
+  --zx-fs-h2: 19px;
+  --zx-fs-h3: 17px;
+  --zx-fs-body-lg: 16px;
+  --zx-fs-body: 15px;
+  --zx-fs-body-sm: 14px;
+  --zx-fs-caption: 13px;
+  --zx-fs-micro: 12px;
+
+  /* 间距（rpx，1px = 2rpx @375） */
+  --zx-s1: 8rpx;
+  --zx-s2: 16rpx;
+  --zx-s3: 24rpx;
+  --zx-s4: 32rpx;
+  --zx-s5: 40rpx;
+  --zx-s6: 48rpx;
+  --zx-s7: 64rpx;
+  --zx-s8: 96rpx;
+
+  /* 圆角 */
+  --zx-r-sm: 8rpx;
+  --zx-r-md: 16rpx;
+  --zx-r-lg: 24rpx;
+  --zx-r-xl: 32rpx;
+  --zx-r-pill: 999rpx;
+
+  /* 阴影：默认卡片只用描边 */
+  --zx-shadow-1: 0 2rpx 8rpx rgba(31, 27, 24, 0.04);
+  --zx-shadow-2: 0 8rpx 24rpx rgba(31, 27, 24, 0.08);
+  --zx-shadow-3: 0 16rpx 48rpx rgba(31, 27, 24, 0.12);
+
+  /* 动效 */
+  --zx-ease: cubic-bezier(0.2, 0, 0, 1);
+  --zx-dur-fast: 120ms;
+  --zx-dur-base: 180ms;
+  --zx-dur-slow: 320ms;
+}
+
+/* V2 深色模式：给根节点加 class="theme-dark"
+.theme-dark {
+  --zx-ink-900: #F2EDE7;
+  --zx-ink-700: #D8CFC7;
+  --zx-ink-600: #A89D94;
+  --zx-ink-500: #857A72;
+  --zx-ink-300: #4A423C;
+  --zx-ink-200: #332D28;
+  --zx-ink-100: #26211D;
+  --zx-paper: #14110F;
+  --zx-paper-deep: #1A1613;
+  --zx-card: #1E1A17;
+  --zx-primary: #E0705F;
+  --zx-primary-soft: #2A1A17;
+  --zx-line: rgba(242, 237, 231, 0.08);
+}
+*/

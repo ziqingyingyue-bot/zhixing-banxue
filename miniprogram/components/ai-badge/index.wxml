@@ -1,0 +1,4 @@
+<view class="ai-badge ai-badge--{{tone}}">
+  <view class="ai-badge__dot"></view>
+  <text class="ai-badge__text">{{text}}</text>
+</view>

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行知伴学 · 网页答疑</title>
+<style>
+  :root {
+    --zx-primary: #B5392D;
+    --zx-primary-soft: #FBEEEC;
+    --zx-ink-900: #1F1B18;
+    --zx-ink-600: #6B615A;
+    --zx-ink-300: #D9CFC6;
+    --zx-paper: #FAF7F2;
+    --zx-card: #FFFFFF;
+    --zx-line: rgba(31, 27, 24, 0.08);
+    --zx-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+    --zx-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--zx-paper); color: var(--zx-ink-900);
+    font-family: var(--zx-sans); font-size: 15px; line-height: 1.7;
+    display: flex; flex-direction: column;
+  }
+  header {
+    padding: 18px 22px 14px; border-bottom: 1px solid var(--zx-line);
+    display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between;
+  }
+  .brand { font-family: var(--zx-serif); font-size: 20px; letter-spacing: .04em; }
+  .brand .sep { color: var(--zx-ink-300); margin: 0 8px; }
+  .brand .sub { font-family: var(--zx-sans); font-size: 13px; color: var(--zx-ink-600); letter-spacing: .08em; }
+  .meta { font-size: 12.5px; color: var(--zx-ink-600); display: flex; gap: 14px; flex-wrap: wrap; }
+  .meta code { background: #fff; border: 1px solid var(--zx-line); border-radius: 4px; padding: 1px 6px; }
+  #dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--zx-ink-300); margin-right: 6px; vertical-align: 1px; }
+  #dot.ok { background: #2E7D5B; } #dot.bad { background: #A32B22; }
+  main { flex: 1; overflow-y: auto; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+  .msg { max-width: min(760px, 92%); }
+  .msg.user { align-self: flex-end; }
+  .msg .who { font-size: 11.5px; letter-spacing: .1em; color: var(--zx-ink-600); margin-bottom: 5px; }
+  .bubble {
+    background: var(--zx-card); border: 1px solid var(--zx-line); border-radius: 10px;
+    padding: 12px 14px; white-space: pre-wrap; word-break: break-word;
+  }
+  .msg.user .bubble { background: var(--zx-primary-soft); border-color: rgba(181, 57, 45, .18); }
+  .msg.ai .bubble { border-left: 3px solid var(--zx-primary); }
+  .stage {
+    display: inline-block; font-size: 11.5px; letter-spacing: .08em; color: var(--zx-primary);
+    border: 1px solid rgba(181, 57, 45, .28); border-radius: 999px; padding: 1px 9px; margin-bottom: 8px;
+  }
+  .caret { display: inline-block; width: 2px; height: 1em; background: var(--zx-primary); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .err { color: #A32B22; background: #FDEEEC; border: 1px solid rgba(163, 43, 34, .2); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; }
+  .badge-ai { font-size: 11px; color: var(--zx-ink-600); border: 1px solid var(--zx-line); border-radius: 999px; padding: 0 7px; margin-left: 8px; }
+  footer { border-top: 1px solid var(--zx-line); padding: 10px 22px; font-size: 12px; color: var(--zx-ink-600); }
+  footer code { background: #fff; border: 1px solid var(--zx-line); border-radius: 4px; padding: 0 4px; }
+  .composer { position: sticky; bottom: 0; background: var(--zx-paper); border-top: 1px solid var(--zx-line); padding: 12px 22px 16px; }
+  .row { display: flex; gap: 10px; align-items: flex-end; }
+  textarea {
+    flex: 1; resize: vertical; min-height: 46px; max-height: 180px; padding: 11px 13px;
+    border: 1px solid var(--zx-ink-300); border-radius: 9px; background: #fff;
+    font: inherit; color: inherit;
+  }
+  textarea:focus { outline: 2px solid rgba(181, 57, 45, .25); border-color: var(--zx-primary); }
+  button {
+    font: inherit; cursor: pointer; border-radius: 9px; padding: 11px 20px; border: 1px solid transparent;
+    background: var(--zx-primary); color: #fff;
+  }
+  button[disabled] { opacity: .5; cursor: not-allowed; }
+  button.ghost { background: #fff; color: var(--zx-ink-900); border-color: var(--zx-ink-300); }
+  .hint { font-size: 12px; color: var(--zx-ink-600); margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">行知伴学<span class="sep">·</span><span class="sub">网页答疑</span></div>
+  <div class="meta">
+    <span><span id="dot"></span><span id="conn">未连接</span></span>
+    <span>会话 <code id="sid">-</code></span>
+    <span>模型 <code id="model">-</code></span>
+    <span>额度 <code id="quota">-</code></span>
+  </div>
+</header>
+
+<main id="list"></main>
+
+<div class="composer">
+  <p class="hint" id="hint">您好，我是 行知伴学小助手，帮助你个性化学习。把题目贴进来，我会先问卡点、再给提示，最后一步留给你。</p>
+  <form id="form" class="row" autocomplete="off">
+    <textarea id="q" placeholder="例如：这道二次函数题我不会做，帮我看看卡在哪" rows="2"></textarea>
+    <button id="send" type="submit">发送</button>
+    <button id="stop" type="button" class="ghost" hidden>停止</button>
+  </form>
+</div>
+
+<footer>
+  本页调用 <code>POST /api/ai/chat</code>（NDJSON 流式），回答带「AI 辅助生成」标识，只给思路不代写；
+  开发环境默认 <code>AI_MOCK=1</code>，返回本地引导式 mock 流。
+</footer>
+
+<script>
+(function () {
+  'use strict'
+
+  var SESSION_RE = /^[A-Za-z0-9_-]{1,64}$/
+  var sid = decodeURIComponent(location.pathname.split('/').pop() || '')
+  var token = null
+  var history = []          // [{role:'user'|'ai', content}]
+  var controller = null
+  var TOKEN_KEY = 'zx_web_token_' + sid
+
+  var el = {
+    list: document.getElementById('list'),
+    form: document.getElementById('form'),
+    q: document.getElementById('q'),
+    send: document.getElementById('send'),
+    stop: document.getElementById('stop'),
+    conn: document.getElementById('conn'),
+    dot: document.getElementById('dot'),
+    sid: document.getElementById('sid'),
+    model: document.getElementById('model'),
+    quota: document.getElementById('quota'),
+    hint: document.getElementById('hint')
+  }
+
+  el.sid.textContent = sid || '(空)'
+
+  function setConn(ok, text) {
+    el.dot.className = ok === null ? '' : ok ? 'ok' : 'bad'
+    el.conn.textContent = text
+  }
+
+  function bubble(role, text) {
+    var wrap = document.createElement('div')
+    wrap.className = 'msg ' + (role === 'user' ? 'user' : 'ai')
+    var who = document.createElement('div')
+    who.className = 'who'
+    who.textContent = role === 'user' ? '你' : '行知伴学'
+    if (role !== 'user') {
+      var badge = document.createElement('span')
+      badge.className = 'badge-ai'
+      badge.textContent = 'AI 辅助生成'
+      who.appendChild(badge)
+    }
+    var box = document.createElement('div')
+    box.className = 'bubble'
+    box.textContent = text || ''
+    wrap.appendChild(who)
+    wrap.appendChild(box)
+    el.list.appendChild(wrap)
+    el.list.scrollTop = el.list.scrollHeight
+    return { wrap: wrap, box: box }
+  }
+
+  function showError(message, code) {
+    var box = document.createElement('div')
+    box.className = 'err'
+    box.textContent = (code ? '[' + code + '] ' : '') + message
+    el.list.appendChild(box)
+    el.list.scrollTop = el.list.scrollHeight
+  }
+
+  async function login(retry) {
+    if (!SESSION_RE.test(sid)) {
+      setConn(false, '会话 ID 非法')
+      showError('地址里的会话 ID 只能包含字母、数字、下划线、短横线（1~64 位）。')
+      return null
+    }
+    var cached = localStorage.getItem(TOKEN_KEY)
+    if (cached && !retry) {
+      token = cached
+      var ok = await probe()
+      if (ok) return token
+      localStorage.removeItem(TOKEN_KEY)
+    }
+    setConn(null, '登录中…')
+    try {
+      // 开发环境 WX_MOCK=1：code 以 mock_ 开头直接换 openid；deviceId 决定会话归属
+      var res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ code: 'mock_' + sid, deviceId: sid })
+      })
+      var json = await res.json()
+      if (!res.ok || !json.ok) {
+        setConn(false, '登录失败')
+        showError((json && json.message) || '静默登录失败', json && json.code)
+        el.hint.textContent = '本页依赖开发环境的 WX_MOCK=1 静默登录；生产环境请接入真实微信授权。'
+        return null
+      }
+      token = json.data.token
+      localStorage.setItem(TOKEN_KEY, token)
+      setConn(true, '已连接')
+      return token
+    } catch (e) {
+      setConn(false, '网络异常')
+      showError('无法连接服务端：' + e.message)
+      return null
+    }
+  }
+
+  async function probe() {
+    try {
+      var res = await fetch('/api/me/profile', { headers: { authorization: 'Bearer ' + token } })
+      return res.ok
+    } catch (e) {
+      return false
+    }
+  }
+
+  async function loadQuota() {
+    if (!token) return
+    try {
+      var res = await fetch('/api/me/quotas', { headers: { authorization: 'Bearer ' + token } })
+      var json = await res.json()
+      if (!res.ok || !json.ok) return
+      var item = (json.data.items || []).filter(function (i) { return i.feature === 'ai_chat' })[0]
+      if (item) el.quota.textContent = item.used + '/' + item.limit
+    } catch (e) { /* 额度展示失败不影响对话 */ }
+  }
+
+  function newRequestId() {
+    return 'web_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8)
+  }
+
+  async function send(question) {
+    var last = history.slice(-20)
+    var target = bubble('ai', '')
+    var stageEl = document.createElement('span')
+    stageEl.className = 'stage'
+    stageEl.textContent = '正在连接'
+    target.wrap.querySelector('.who').after(stageEl)
+
+    var text = ''
+    var caret = document.createElement('span')
+    caret.className = 'caret'
+    target.box.appendChild(caret)
+
+    controller = new AbortController()
+    el.send.disabled = true
+    el.stop.hidden = false
+
+    try {
+      var res = await fetch('/api/ai/chat', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token },
+        body: JSON.stringify({
+          question: question,
+          scenario: 'qa',
+          request_id: newRequestId(),
+          history: last
+        }),
+        signal: controller.signal
+      })
+
+      if (res.status === 401) {
+        token = null
+        localStorage.removeItem(TOKEN_KEY)
+        await login(true)
+        throw new Error('会话已过期，请重试')
+      }
+
+      if (!res.ok || !res.body) {
+        var payload = null
+        try { payload = await res.json() } catch (e) {}
+        throw Object.assign(new Error((payload && payload.message) || ('请求失败 ' + res.status)), {
+          code: (payload && payload.code) || 'HTTP_' + res.status
+        })
+      }
+
+      var reader = res.body.getReader()
+      var decoder = new TextDecoder('utf-8')
+      var buffer = ''
+      var finished = false
+
+      while (!finished) {
+        var chunk = await reader.read()
+        if (chunk.done) break
+        buffer += decoder.decode(chunk.value, { stream: true })
+        var nl = buffer.indexOf('\n')
+        while (nl >= 0) {
+          var line = buffer.slice(0, nl).trim()
+          buffer = buffer.slice(nl + 1)
+          nl = buffer.indexOf('\n')
+          if (!line) continue
+          var frame
+          try { frame = JSON.parse(line) } catch (e) { continue }
+          if (frame.t === 'meta') {
+            el.model.textContent = frame.model || '-'
+          } else if (frame.t === 'phase') {
+            stageEl.textContent = frame.text || '正在思考'
+          } else if (frame.t === 'delta') {
+            text += frame.text || ''
+            target.box.textContent = text
+            target.box.appendChild(caret)
+            el.list.scrollTop = el.list.scrollHeight
+          } else if (frame.t === 'done') {
+            finished = true
+            var u = frame.usage || {}
+            if (u.total) stageEl.textContent = '完成 · ' + u.total + ' tokens'
+            else stageEl.textContent = '完成'
+          } else if (frame.t === 'error') {
+            finished = true
+            throw Object.assign(new Error(frame.message || '生成失败'), { code: frame.code })
+          }
+        }
+      }
+
+      caret.remove()
+      if (!text) {
+        target.box.textContent = '（没有收到内容）'
+      } else {
+        history.push({ role: 'user', content: question })
+        history.push({ role: 'ai', content: text })
+      }
+      loadQuota()
+    } catch (e) {
+      caret.remove()
+      if (e.name === 'AbortError') {
+        stageEl.textContent = '已停止'
+        if (text) {
+          history.push({ role: 'user', content: question })
+          history.push({ role: 'ai', content: text })
+        }
+      } else {
+        stageEl.remove()
+        if (!text) target.wrap.remove()
+        showError(e.message || '生成失败', e.code)
+      }
+    } finally {
+      controller = null
+      el.send.disabled = false
+      el.stop.hidden = true
+    }
+  }
+
+  el.form.addEventListener('submit', async function (e) {
+    e.preventDefault()
+    var question = el.q.value.trim()
+    if (!question) return
+    if (!token && !(await login())) return
+    el.q.value = ''
+    bubble('user', question)
+    await send(question)
+    el.q.focus()
+  })
+
+  el.stop.addEventListener('click', function () {
+    if (controller) controller.abort()
+  })
+
+  el.q.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+      el.form.dispatchEvent(new Event('submit', { cancelable: true }))
+    }
+  })
+
+  if (!SESSION_RE.test(sid)) {
+    setConn(false, '会话 ID 非法')
+    el.send.disabled = true
+    showError('地址里的会话 ID 只能包含字母、数字、下划线、短横线（1~64 位），例如 /ui/chat/demo。')
+  } else {
+    login().then(function (t) { if (t) { setConn(true, '已连接'); loadQuota() } })
+  }
+})()
+</script>
+</body>
+</html>
